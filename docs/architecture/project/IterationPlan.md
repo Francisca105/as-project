@@ -12,7 +12,7 @@
 
 ---
 
-## Iteration 2: Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur
+## Iteration 1: Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur
 
 ### Objective
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam rhoncus massa ac lectus laoreet, non lacinia diam mollis. Nunc sollicitudin faucibus vehicula.
