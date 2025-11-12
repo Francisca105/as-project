@@ -1,3 +1,33 @@
+LLM
+Give-me list of:
+
+Functionalities
+Qualities
+
+Students
+ExpertFunctionalitiesL
+ExpertQualities
+
+LLM
+User's Stories
+Expert User's Stories - ExpertUserHistories.md
+
+LLM
+For X in ExpertQualities.md
+Given ExpertUserHistories.md and DesignGoogleDrive.md and AttributeDrivenDesign.md and Quality X generate LLMQualityXScenarios
+Expert write ExpertQualityXScenarios.md 
+
+Given ExpertUserHistories.md and DesignGoogleDrive.md and AttributeDrivenDesign.md and ExpertQualityXScenarios.md generate LLMConcerns.md
+Expert write ExpertConcern.md
+
+Given ExpertUserHistories.md and DesignGoogleDrive.md and AttributeDrivenDesign.md and ExpertQualityXScenarios.md and ExpertConcerns.md generate LLMConstraints.md
+Expert write ExpertConstraints.md
+
+Given ExpertUserHistories.md and DesignGoogleDrive.md and AttributeDrivenDesign.md and QualityXScenarios.md and ExpertConcerns.md  ExpertConstraints.md generate LLMInteractionPlan.md
+Expert write ExpertInteractionPlan.md
+
+
+
 1- Prompt 1:
 ```
 Act as Senior Software Architect, preparing for the initial project phase @DesignGoogleDrive. I need you to complete Step 1: Review the Architectural Design Document (ADD) Inputs. Based on your knowledge of cloud storage and large-scale collaboration platforms, and considering that the goal of this step is to identify the architectural drivers, identify and list the following items:
