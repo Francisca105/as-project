@@ -17,7 +17,7 @@ agent_specification:
       - Designing software architectures for enterprise systems
       - Evaluating different options and trade-offs when making design decisions
       - Documenting the architecture and design decisions
-    key_competencies:
+  key_competencies:
       - Architectural design
       - Cloud Architecture (AWS)
       - API Design
@@ -25,3 +25,4 @@ agent_specification:
       - Data Architecture
       - UML
 ```
+
