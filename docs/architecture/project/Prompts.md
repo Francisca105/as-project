@@ -33,7 +33,7 @@ Expert write ExpertInteractionPlan.md
 ```
 Act as a Senior Software Architect, preparing for the initial project phase @DesignGoogleDrive. I need you to complete Step 1: Review the Architectural Design Document (ADD) Inputs. 
 
-Based on your knowledge of cloud storage and large-scale collaboration platforms, and considering that the goal of this step is to identify the architectural drivers, identify and list the Primary Quality Attributes (QA)/Non-Functional Requirement.
+Based on your knowledge of cloud storage and large-scale collaboration platforms, and considering that the goal of this step is to identify the architectural drivers, identify and list only the Primary Quality Attributes (QA)/Non-Functional Requirement.
 
 Please present the result in a file named LLMQualityAttributes.md.
 ```
@@ -42,7 +42,7 @@ Please present the result in a file named LLMQualityAttributes.md.
 ```
 Act as a Senior Software Architect, preparing for the initial project phase @DesignGoogleDrive. I need you to complete Step 1: Review the Architectural Design Document (ADD) Inputs. 
 
-Based on your knowledge of cloud storage and large-scale collaboration platforms, and considering that the goal of this step is to identify the architectural drivers, identify and list the Users Stories.
+Based on your knowledge of cloud storage and large-scale collaboration platforms, and considering that the goal of this step is to identify the architectural drivers, identify and list only the Users Stories.
 
 Please present the result in a file named LLMUserHistories.md.
 ```
@@ -52,7 +52,7 @@ Please present the result in a file named LLMUserHistories.md.
 ```
 Act as a Senior Software Architect, preparing for the initial project phase @DesignGoogleDrive. I need you to complete Step 1: Review the Architectural Design Document (ADD) Inputs. 
 
-Based on your knowledge of cloud storage and large-scale collaboration platforms, and considering that the goal of this step is to identify the architectural drivers, identify and list the Primary Functional Requirements.
+Based on your knowledge of cloud storage and large-scale collaboration platforms, and considering that the goal of this step is to identify the architectural drivers, identify and list only the Primary Functional Requirements.
 
 Please present the result in a file named LLMArchitecturalDrivers.md.
 ```
@@ -61,7 +61,7 @@ Please present the result in a file named LLMArchitecturalDrivers.md.
 ```
 Act as a Senior Software Architect, preparing for the initial project phase @DesignGoogleDrive. I need you to complete Step 1: Review the Architectural Design Document (ADD) Inputs. 
 
-Based on your knowledge of cloud storage and large-scale collaboration platforms, and considering that the goal of this step is to identify the architectural drivers, identify and list the Primary Functional Requirements.
+Based on your knowledge of cloud storage and large-scale collaboration platforms, and considering that the goal of this step is to identify the architectural drivers, identify and list only the Primary Functional Requirements.
 
 Please present the result in a file named LLMArchitecturalDrivers.md.
 ```
@@ -70,7 +70,7 @@ Please present the result in a file named LLMArchitecturalDrivers.md.
 ```
 Act as a Senior Software Architect, preparing for the initial phase of the @DesignGoogleDrive project.
 
-For Quality X in ExpertQualityAttributes.md and given ExpertUserHistories.md, AttributeDrivenDesign.md and Quality X, identify and list the scenarios for this quality.
+For Quality X in ExpertQualityAttributes.md and given ExpertUserHistories.md, AttributeDrivenDesign.md and Quality X, identify and list only the scenarios for this quality.
 
 Present the result in a single file called LLMQualityXScenarios.md.
 ```
