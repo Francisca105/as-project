@@ -1,7 +1,7 @@
 # Architecture Prompt
 
 ```
-Create an skeleton of the @LLMArchitecture.md, the structure of the document is as follows and inside there are instructions of what you should include for this initial version:
+Create an skeleton of the @LLMArchitecture.md according to the template @TemplateArchitecture.md. The structure of the document is as follows and inside there are instructions of what you should include for this initial version:
 
 1.- Introduction
 Create a description of the document

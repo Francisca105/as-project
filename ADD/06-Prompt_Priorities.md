@@ -19,13 +19,5 @@ Administrative features (FR3) are P2.
 
 Usability scenarios (QAS3) are P3 unless they prevent a P1 function.
 
-Generate a Markdown table @LLMPriorities.md with the following columns:
-
-ID (e.g., FR1, US1, QAS1)
-Requirement/Scenario
-Priority (P1, P2, P3)
-Justification (A brief explanation for the priority assigned based on the rules.)
-Why does this work?
-It's specific: you're not just asking to "prioritize." You're providing the data, the rules, and the output structure.
-It's logical: LLM can easily follow your rules (e.g., "All security scenarios are P1") to provide a consistent result.
+Generate a Markdown table @LLMPriorities.md according to the template @TemplatePriorities.md
 ```
