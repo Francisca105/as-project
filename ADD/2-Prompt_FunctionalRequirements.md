@@ -1,7 +1,7 @@
 # Functional Requirements Prompt
 
 ```
-Act as Senior Software Architect, preparing for the initial phase of the @CaseStudyDescription.md project.
+Act as @SoftwareArchitectPersona.md, preparing for the initial phase of the @CaseStudyDescription.md project.
 
 Based on your knowledge of cloud storage and large-scale collaboration platforms, I need you to identify and list only the Primary Functional Requirements of the project.
 

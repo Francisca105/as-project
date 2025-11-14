@@ -10,7 +10,7 @@ Create a description of the document
 Include the context diagram from the @ExpertArchitecturalDrivers.md document. Include a paragraph at the beginning that describes what this diagram shows.
 
 3.- Architectural drivers
-Include a summary of the drivers described in @ExpertArchitecturalDrivers.md, including their priorities. You should separate user stories, quality attribute scenarios, concerns and constraints in separate tables.
+Include a summary of the drivers described in @ExpertFunctionalRequirements.md, including their priorities. You should separate user stories, quality attribute scenarios, concerns and constraints in separate tables.
 
 4.- Domain model
 Include the domain model you created in @ExpertDomainModel.md
@@ -22,7 +22,7 @@ This section contains the main container diagram, according to the C4 approach. 
 Only include a paragraph that explains that for each container from the previous section that we will develop, we will include a subsection with a component diagram that will detail the internal design of the container. Each component diagram should have an associated table with the name of the components and their responsibilities. Don't include anything else in the document right now.
 
 7.- Sequence diagrams
-For each use case or quality attribute scenario we will create a sequence diagram. Create a subsection for each of the use case and quality attribute scenario drivers that are mentioned in the @IterationPlan.md. Include empty sequence diagrams for the moment being.
+For each use case or quality attribute scenario we will create a sequence diagram. Create a subsection for each of the use case and quality attribute scenario drivers that are mentioned in the @ExpertIterationPlan.md. Include empty sequence diagrams for the moment being.
 
 8.- Interfaces
 This section will include details about contracts, leave empty for the moment being.

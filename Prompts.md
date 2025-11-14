@@ -30,7 +30,7 @@ Expert write ExpertInteractionPlan.md
 
 1- Prompt 1:
 ```
-Act as Senior Software Architect, preparing for the initial project phase @DesignGoogleDrive. I need you to complete Step 1: Review the Architectural Design Document (ADD) Inputs. Based on your knowledge of cloud storage and large-scale collaboration platforms, and considering that the goal of this step is to identify the architectural drivers, identify and list the following items:
+Act as @SoftwareArchitectPersona.md, preparing for the initial project phase @DesignGoogleDrive. I need you to complete Step 1: Review the Architectural Design Document (ADD) Inputs. Based on your knowledge of cloud storage and large-scale collaboration platforms, and considering that the goal of this step is to identify the architectural drivers, identify and list the following items:
 Primary Functional Requirements (The main operations the user must perform): ArchitecturalDrivers.md
 Primary Quality Attributes (QA)/Non-Functional Requirements and relevant Scenarios: QualityAttributeScenarios.md
 Key Constraints: Constraints.md

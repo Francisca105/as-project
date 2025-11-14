@@ -1,7 +1,7 @@
 @ Priorities Prompt
 
 ```
-Act as Senior Solutions Architect. Your task is to generate a project priority file @GoogleDriveDescription.md based on the requirements @ExpertArchitecturalDrivers.md, the user stories @ExpertUserStories.md, and the scenarios @QualityAttributeScenarios.md.
+Act as Senior Solutions Architect. Your task is to generate a project priority file @CaseStudyDescription.md based on the requirements @ExpertFunctionalRequirements.md, the user stories @ExpertUserStories.md, and the scenarios @ExpertQualityAttributeScenarios.md.
 
 Prioritize all requirements (FR, US, QAS) using the following rules:
 
