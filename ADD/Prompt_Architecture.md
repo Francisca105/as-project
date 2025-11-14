@@ -1,4 +1,4 @@
-# Architectural Prompt
+# Architecture Prompt
 
 ```
 Create an skeleton of the @LLMArchitecture.md, the structure of the document is as follows and inside there are instructions of what you should include for this initial version:
