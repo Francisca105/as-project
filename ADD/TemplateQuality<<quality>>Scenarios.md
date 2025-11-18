@@ -6,7 +6,7 @@
 | Element | Description |
 |---------|-------------|
 | **Scenario ID** |             |
-| **Quality Attribute** | <<quality>> |
+| **Quality Attribute** | ''quality'' |
 | **Source** |             |
 | **Stimulus** |             |
 | **Artifact** |             |
@@ -20,7 +20,7 @@
 | Element | Description |
 |---------|-------------|
 | **Scenario ID** |             |
-| **Quality Attribute** | <<quality>> |
+| **Quality Attribute** | ''quality'' |
 | **Source** |             |
 | **Stimulus** |             |
 | **Artifact** |             |
@@ -34,7 +34,7 @@
 | Element | Description |
 |---------|-------------|
 | **Scenario ID** |             |
-| **Quality Attribute** | <<quality>> |
+| **Quality Attribute** | ''quality'' |
 | **Source** |             |
 | **Stimulus** |             |
 | **Artifact** |             |
