@@ -1,0 +1,19 @@
+# LLMConstraints.md
+
+# Architectural Constraints
+
+## C-1: 
+* 
+* 
+* 
+
+## C-2: 
+* 
+* 
+* 
+
+## C-3: 
+* 
+* 
+* 
+
