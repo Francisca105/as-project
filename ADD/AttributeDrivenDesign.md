@@ -46,7 +46,7 @@ In ADD, **architecture design** is performed in **rounds**, each of which may co
 
 Within each iteration, a series of design steps is performed. ADD provides detailed guidance on the steps that need to be performed inside each iteration. Figure 20.3 shows the steps and artifacts associated with ADD. In the figure, steps 1–7 constitute a round. Within a round, steps 2–7 constitute one or more iterations within a round. In the following subsections, we provide an overview of each of these steps.
 
-## 20.2 The Steps of ADD The sections that follow describe the steps for ADD.
+## 20.2 The Steps of ADD The sections that follow describe the steps for ADD
 
 ### Step 1: Review Inputs
 
@@ -176,7 +176,7 @@ For example, suppose a team needs to decide whether the system they are designin
 >
 > —Eduardo Miranda
 
-# 20.4 More on ADD Step 5: Producing Structures
+## 20.4 More on ADD Step 5: Producing Structures
 
 Design concepts per se won't help you satisfy your drivers unless you produce *structures*; that is, you need to identify and connect elements that are derived from the selected design concepts. This is the "instantiation" phase for architectural elements in ADD: creating elements and relationships between them, and associating responsibilities with these elements. Recall that the architecture of a software system is composed of a set of structures. As we saw in Chapter 1, there are three are three major categories:
 

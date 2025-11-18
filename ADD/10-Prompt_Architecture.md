@@ -1,6 +1,6 @@
 # Architecture Prompt
 
-```
+```markdown
 Act as @SoftwareArchitectPersona.md. Your task is to generate a project priority file @CaseStudyDescription.md.
 
 Create an skeleton of the @LLMArchitecture-0.md according to the template @TemplateArchitecture.md. The structure of the document is as follows and inside there are instructions of what you should include for this initial version:

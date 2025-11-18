@@ -1,6 +1,6 @@
 # Constraints Prompt
 
-```
+```markdown
 Act as a @SoftwareArchitectPersona.md, preparing for the initial phase of the @CaseStudyDescription.md project.
 
 Identify and list only the architectural constraints.

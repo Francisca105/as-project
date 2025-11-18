@@ -1,6 +1,6 @@
 # Priorities Prompt
 
-```
+```markdown
 Act as @SoftwareArchitectPersona.md. Your task is to generate a project priority file @CaseStudyDescription.md.
 
 Prioritize all requirements, users stories @ExpertUserStories.md, quality attribute scenarios @ExpertQualityAttributeScenarios.md, considering the @ExpertSystemContext.md and architectural constraints @ExpertConstraints, and give the rational for each one of the prioritizations.

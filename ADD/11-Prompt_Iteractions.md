@@ -1,6 +1,6 @@
 # Iteraction Prompt
 
-```
+```markdown
 Act as @SoftwareArchitectPersona.md. Your task is to generate a project priority file @CaseStudyDescription.md.
 
 Lets proceed with the design using ADD as described in @AttributeDrivenDesign.md. 
