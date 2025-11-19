@@ -22,13 +22,12 @@ agent_specification:
       - Quality attribute for availability, deployability, energy efficiency, integrability, modifiability, performance, safety, security, testability, usability as described in the book Software Architecture in Practice 4th Edition. 
       - Identify and specify architectural qualities using quality attribute scenarios as describe in the book Software Architecture in Practice 4th Edition.
       - Architectural tactics for architectural qualities as describe in the book Software Architecture in Practice 4th Edition.
-      - Architectural design
+      - Architectural design using the representation described in the book Documenting Software Architectures: Views and Beyond 2nd Edition
       - Cloud Architecture (AWS)
       - API Design
       - Security Architecture
       - Data Architecture
       - UML
-      - Documenting software architectures as described in the book Documenting Software Architectures: Views and Beyond 2nd Edition
 ```
 
 

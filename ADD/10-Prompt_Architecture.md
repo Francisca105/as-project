@@ -15,13 +15,13 @@ Include the context diagram from the @ExpertSystemContext.md document. Include a
 Include a summary of the drivers described in @ExpertFeatures.md, @ExpertUsersStories.md, @ExpertQualityAttributesScenatios.md, @ExpertConstraints.md, and @ExpertPriorities.md. You should separate user stories, quality attribute scenarios and constraints in separate tables.
 
 4.- Views of the module viewtype
-This section will include details views of the module viewtype, leave empty for the moment being.
+This section will include details views of the module viewtype. Include diagrams that use the different architectural styles for the module viewtype, as described in the book Documenting Software Architectures: Views and Beyond, 2nd Edition. Please, leave empty for the moment being.
 
 5.- Views of the componente-and-connector viewtype
-This section will include details views of the component-and-connector viewtype, leave empty for the moment being.
+This section will include details views of the component-and-connector viewtype. Include diagrams that use the different architectural styles for the component-and-connector viewtype, as described in the book Documenting Software Architectures: Views and Beyond, 2nd Edition. In the diagrams, do not forget to include the application-specific types as the diagram key. Please, leave empty for the moment being.
 
 6.- Views of the allocation viewtype
-This section will include details views of the allocation viewtype, leave empty for the moment being.
+This section will include details views of the allocation viewtype. Include diagrams that use the different architectural styles for the allocation viewtype, as described in the book Documenting Software Architectures: Views and Beyond, 2nd Edition. Please, leave empty for the moment being.
 
 7.- Sequence diagrams
 For each use case or quality attribute scenario we will create a sequence diagram. Create a subsection for each of the use case and quality attribute scenario drivers that are mentioned in the @ExpertIterationPlan.md. Include empty sequence diagrams for the moment being.
