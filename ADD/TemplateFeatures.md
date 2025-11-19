@@ -26,4 +26,3 @@
 **Acceptance Criteria**:
 
 ---
-
