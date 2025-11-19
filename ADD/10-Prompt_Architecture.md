@@ -34,4 +34,3 @@ This section describes the relevant design decisions that resulted in this desig
 
 The section should only include an empty table with the columns driver, decision, rationale and discarded alternative.
 ```
-
