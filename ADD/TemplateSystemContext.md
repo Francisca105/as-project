@@ -1,5 +1,7 @@
 # System Context
 
+## Diagram
+
 ```mermaid
 graph TD
     subgraph "Case Study System"
@@ -9,13 +11,12 @@ graph TD
     subgraph "External Actors"
 
     end
-
-
 ```
 
-### External Actors
+## External Actors
 
 | Actor | Description |
 |-------|-------------|
 |  |  |
 |  |  |
+
