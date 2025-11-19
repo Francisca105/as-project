@@ -10,4 +10,3 @@ Priority Scale: Use a simple scale of P1 (Required), P2 (Recommended), and P3 (D
 Generate a Markdown table @LLMPriorities.md according to the template @TemplatePriorities.md
 
 ```
-
