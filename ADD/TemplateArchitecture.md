@@ -22,11 +22,9 @@
 9. [Design Decisions](#9-design-decisions)
    - [...](#91-...)
 
-
 ## 1. Introduction
 
 ...
-
 
 ## 2. Context Diagram
 
@@ -162,5 +160,6 @@ sequenceDiagram
 |--------|----------|-----------|----------------------|
 |  |  |  |  |
 |  |  |  |  |
+
 
 
