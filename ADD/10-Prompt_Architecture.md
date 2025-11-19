@@ -12,7 +12,7 @@ Create a description of the document
 Include the context diagram from the @ExpertSystemContext.md document. Include a paragraph at the beginning that describes what this diagram shows.
 
 3.- Architectural drivers
-Include a summary of the drivers described in @ExpertFeatures.md, @ExpertUsersStories.md, @ExpertQualityAttributeScenatios.md, @ExpertConstraints.md, and @ExpertPriorities.md. You should separate user stories, quality attribute scenarios and constraints in separate tables.
+Include a summary of the drivers described in @ExpertFeatures.md, @ExpertUsersStories.md, @ExpertQualityAttributesScenatios.md, @ExpertConstraints.md, and @ExpertPriorities.md. You should separate user stories, quality attribute scenarios and constraints in separate tables.
 
 4.- Views of the module viewtype
 This section will include details views of the module viewtype, leave empty for the moment being.
@@ -34,3 +34,4 @@ This section describes the relevant design decisions that resulted in this desig
 
 The section should only include an empty table with the columns driver, decision, rationale and discarded alternative.
 ```
+
