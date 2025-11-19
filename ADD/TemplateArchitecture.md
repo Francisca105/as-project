@@ -8,27 +8,16 @@
 3. [Architectural Drivers](#3-architectural-drivers)
    - [User Story Priorities](#user-story-priorities)
    - [Quality Attribute Scenario Priorities](#quality-attribute-scenario-priorities)
-   - [Architectural Concern Priorities](#architectural-concern-priorities)
-4. [Domain Model](#4-domain-model)
-   - [Entity Descriptions](#entity-descriptions)
-   - [Key Relationships](#key-relationships)
-   - [External System Integration](#external-system-integration)
-5. [Container Diagram](#5-container-diagram)
-   - [Container Responsibilities](#container-responsibilities)
-6. [Component Diagrams](#6-component-diagrams)
-   - [Authentication Service](#61-authentication-service)
-   - [User Service](#62-user-service)
-   - [Event Service](#63-event-service)
-   - [Search Service](#64-search-service)
-   - [Inventory Service](#65-inventory-service)
-   - [Order Service](#66-order-service)
-   - [Payment Service](#67-payment-service)
-   - [Ticket Service](#68-ticket-service)
-   - [Delivery Service](#69-delivery-service)
+   - [Architectural Constraints](#architectural-constraints)
+4. [Views of the module viewtype](#4-Views-module-viewtype)
+   - [...](#...)
+5. [Views of the componente-and-connector viewtype](#5-Views-componente-and-connector-viewtype)
+   - [...](#...)
+6. [Views of the allocation viewtype](#6-views-allocation-viewtype)
+   - [...](#...)
 7. [Sequence Diagrams](#7-sequence-diagrams)
    - [High Priority User Stories](#71-high-priority-user-stories)
    - [High Priority Quality Attribute Scenarios](#72-high-priority-quality-attribute-scenarios)
-   - [Additional Sequence Diagrams for Iteration 4](#73-additional-sequence-diagrams-for-iteration-4)
 8. [Interfaces](#8-interfaces)
    - [Order Service](#81-order-service)
 9. [Design Decisions](#9-design-decisions)
@@ -85,16 +74,16 @@ graph TD
 |  |  |  |
 |  |  |  |
 
-## 4. Domain Model
+## 4. Views of the module viewtype
 
 ```mermaid
 classDiagram
 ```
 
-## Entity Descriptions
+## Viewtype Descriptions
 
-| Entity | Description |
-|--------|-------------|
+| Viewtype | Description |
+|----------|-------------|
 |   |   |
 |   |   |
 
@@ -107,53 +96,22 @@ classDiagram
 ### ...
 - ...
 
-## 5. Container Diagram
+## 5. Views of the componente-and-connector viewtype
 
 ...
 
 ```mermaid
 graph TD
-    subgraph "Case Study Description"
-        subgraph "Frontend"
-        end
-        
-        subgraph "Backend"
-        end
-        
-        subgraph "Data"
-        end
-    end
-
-    subgraph "External Systems"
-    end
-
-    %% Frontend to API Gateway (Synchronous)
-    
-    %% API Gateway to Services (Synchronous)
-    
-    %% Authentication (Synchronous)
-    
-    %% Database Access (Synchronous)
-    
-    %% Service-to-Service Communication
-
-    %% Synchronous (REST)
-    
-    %% Asynchronous (Event-Driven)
-    
-    %% External Service Integration
-    
-    %% Caching
 ```
 
-### Container Responsibilities
+### Componente-and-connector Responsibilities
 
-| Container Name | Responsibilities |
+| Componente-And-Connector | Responsibilities |
 |----------------|------------------|
 |  | -  |
 |  | -  |
 
-## 6. Component Diagrams
+## 6. Views of the allocation viewtype
 
 ### 6.1 ...
 
@@ -206,3 +164,4 @@ sequenceDiagram
 |--------|----------|-----------|----------------------|
 |  |  |  |  |
 |  |  |  |  |
+
