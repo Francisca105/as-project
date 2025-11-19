@@ -1,6 +1,5 @@
 # Event Ticket Booking System - Architecture Document
 
-
 ## Table of Contents
 
 1. [Introduction](#1-introduction)
@@ -40,7 +39,6 @@ graph TD
     end
 
     subgraph "External Actors"
-
     end
 ```
 
@@ -164,4 +162,5 @@ sequenceDiagram
 |--------|----------|-----------|----------------------|
 |  |  |  |  |
 |  |  |  |  |
+
 
