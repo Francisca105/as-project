@@ -1,18 +1,33 @@
 # Project Statement: Architecting a Distributed Storage System (Google Drive)
 
+## 0\. Student & Tool Identification
+
+**Instructions:** Before starting, please fill in the table below. You must choose **one** of the allowed LLMs to act as your "Assistant Architect" for the entire project.
+
+| Field | Details |
+| :--- | :--- |
+| **Student 1 Name** | `[REPLACE WITH NAME]` |
+| **Student 1 Number** | `[REPLACE WITH NUMBER]` |
+| **Student 2 Name** | `[REPLACE WITH NAME]` |
+| **Student 2 Number** | `[REPLACE WITH NUMBER]` |
+| **Selected LLM** | `[CHOOSE ONE: Gemini / Claude / ChatGPT / DeepSeek]` |
+| **LLM Version** | `[REPLACE WITH VERSION, e.g., 1.5 Pro, 3.5 Sonnet, 4o, V3]` |
+
+-----
+
 ## 1\. Project Overview
 
 **Objective:**
 In this project, you will design the software architecture for a large-scale file storage and synchronization service similar to **Google Drive**. You will apply the **Attribute-Driven Design (ADD)** methodology to systematically transform requirements into a documented architecture.
 
-**The Twist:**
-You will not be working alone. You will utilize a **Large Language Model (LLM)** to act as your "Assistant Architect." You will be provided with a specific set of **Prompts** and **Templates**.
+**The Team Structure:**
+You will work in **pairs**. However, your team has a third member: a **Large Language Model (LLM)** acting as your "Assistant Architect." You will be provided with a specific set of **Prompts** and **Templates**.
 
 **The Workflow (LLM vs. Expert):**
-Your role is to orchestrate the design process. For every step, there is a two-stage process:
+Your role (as the Lead Architects) is to orchestrate the design process. For every step, there is a two-stage process:
 
 1.  **Drafting (`LLM-` files):** You feed the prompt and context to the LLM. The output is saved as an `LLM-` file.
-2.  **Refining (`Expert-` files):** You acting as the Lead Architect, review the LLM's output for errors, hallucinations, or suboptimal decisions. You edit and refine the content to create the definitive version, saved as an `Expert-` file. **The `Expert-` files are the mandatory inputs for subsequent steps.**
+2.  **Refining (`Expert-` files):** You review the LLM's output for errors, hallucinations, or suboptimal decisions. You edit and refine the content to create the definitive version, saved as an `Expert-` file. **The `Expert-` files are the mandatory inputs for subsequent steps.**
 
 -----
 
@@ -116,7 +131,7 @@ You will follow the ADD 3.0 lifecycle. You must execute the prompts in the order
       * **Log:** Save the LLM reasoning as `Architecture/Iterations/LLMIteration-N.md`.
       * **Design:** Save the updated doc as `Architecture/Design/LLMArchitecture-N.md`.
 5.  **Refinement (Crucial Step):**
-      * Review the design decisions. Correct any technical flaws (e.g., incorrect sync logic, missing encryption).
+      * Review the design decisions. Correct any technical flaws (e.g., incorrect sync logic, missing encryption, ignoring block servers).
       * Save the refined log as `Architecture/Iterations/ExpertIteration-N.md`.
       * Save the refined design as `Architecture/Design/ExpertArchitecture-N.md`.
 
@@ -124,11 +139,12 @@ You will follow the ADD 3.0 lifecycle. You must execute the prompts in the order
 
 ## 4\. Deliverables & Repository Structure
 
-You must submit a GitHub repository containing **both** the raw LLM outputs and your refined Expert versions, organized strictly as follows:
+You must submit a GitHub repository containing **both** the raw LLM outputs and your refined Expert versions, organized strictly as follows. **Ensure the root `README.md` of your repository contains the "Student & Tool Identification" table.**
 
 ```text
 AttributeDrivenDesign/
 └── GoogleDrive/
+    ├── README.md (Must include Student 1 & 2 Identification)
     ├── Architecture/
     │   ├── ExpertIterationPlan.md
     │   ├── LLMIterationPlan.md
@@ -174,13 +190,13 @@ AttributeDrivenDesign/
 
 ## 5\. Evaluation Criteria
 
-| Criteria | Description                                                                                                                                                   | Weight |
-| :--- |:--------------------------------------------------------------------------------------------------------------------------------------------------------------| :--- |
-| **Repository Structure** | Does the submission strictly follow the folder hierarchy and naming conventions (`LLM` vs `Expert`)?                                                          | 15% |
-| **Refinement Quality** | The difference between `LLM` and `Expert` files. Did the student catch hallucinations? Is the `Expert` version significantly more accurate to the case study? | 30% |
-| **Technical Soundness** | Does the final `ExpertArchitecture` address the complexity of Chapter 15?                                                                                     | 25% |
-| **ADD Compliance** | Did the student follow the ADD 3.0 inputs/outputs flow correctly?                                                                                             | 15% |
-| **Template Compliance** | Are all Markdown files formatted according to the provided templates?                                                                                         | 15% |
+| Criteria | Description | Weight |
+| :--- | :--- | :--- |
+| **Repository Structure** | Does the submission strictly follow the folder hierarchy and naming conventions (`LLM` vs `Expert`)? | 15% |
+| **Refinement Quality** | The difference between `LLM` and `Expert` files. Did the students catch hallucinations? Is the `Expert` version significantly more accurate to the case study? | 30% |
+| **Technical Soundness** | Does the final `ExpertArchitecture` address the complexity of Chapter 15? | 25% |
+| **ADD Compliance** | Did the students follow the ADD 3.0 inputs/outputs flow correctly? | 15% |
+| **Template Compliance** | Are all Markdown files formatted according to the provided templates? | 15% |
 
 -----
 
