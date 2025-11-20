@@ -1,5 +1,3 @@
------
-
 # Project Statement: Architecting a Distributed Storage System (Google Drive)
 
 ## 1\. Project Overview
@@ -132,21 +130,22 @@ You must submit a GitHub repository containing **both** the raw LLM outputs and 
 AttributeDrivenDesign/
 └── GoogleDrive/
     ├── Architecture/
+    │   ├── ExpertIterationPlan.md
+    │   ├── LLMIterationPlan.md
     │   ├── Design/
     │   │   ├── ExpertArchitecture-0.md
-    │   │   ├── ExpertArchitecture-1.md
-    │   │   ├── ExpertArchitecture-2.md
-    │   │   ├── ExpertArchitecture-3.md (Final)
-    │   │   ├── ExpertIterationPlan.md
+    │   │   ├── ... (Expert versions)
+    │   │   ├── ExpertArchitecture-n.md (Final)
     │   │   ├── LLMArchitecture-0.md
     │   │   ├── ... (LLM versions)
-    │   │   └── LLMIterationPlan.md
+    │   │   └── LLMArchitecture-0.md
     │   └── Iterations/
     │       ├── ExpertIteration-1.md
-    │       ├── ExpertIteration-2.md
-    │       ├── ExpertIteration-3.md
+    │       ├── ... (Expert versions)
+    │       ├── ExpertIteration-n.md
     │       ├── LLMIteration-1.md
-    │       └── ... (LLM versions)
+    │       ├── ... (LLM versions)
+    │       └── LLMIteration-n.md
     └── Requirements/
         ├── Constraints/
         │   ├── ExpertConstraints.md
@@ -175,13 +174,13 @@ AttributeDrivenDesign/
 
 ## 5\. Evaluation Criteria
 
-| Criteria | Description | Weight |
-| :--- | :--- | :--- |
-| **Repository Structure** | Does the submission strictly follow the folder hierarchy and naming conventions (`LLM` vs `Expert`)? | 15% |
+| Criteria | Description                                                                                                                                                   | Weight |
+| :--- |:--------------------------------------------------------------------------------------------------------------------------------------------------------------| :--- |
+| **Repository Structure** | Does the submission strictly follow the folder hierarchy and naming conventions (`LLM` vs `Expert`)?                                                          | 15% |
 | **Refinement Quality** | The difference between `LLM` and `Expert` files. Did the student catch hallucinations? Is the `Expert` version significantly more accurate to the case study? | 30% |
-| **Technical Soundness** | Does the final `ExpertArchitecture` address the complexity of Chapter 15 (e.g., Delta Sync, Block Servers, Cold Storage)? | 25% |
-| **ADD Compliance** | Did the student follow the ADD 3.0 inputs/outputs flow correctly? | 15% |
-| **Template Compliance** | Are all Markdown files formatted according to the provided templates? | 15% |
+| **Technical Soundness** | Does the final `ExpertArchitecture` address the complexity of Chapter 15?                                                                                     | 25% |
+| **ADD Compliance** | Did the student follow the ADD 3.0 inputs/outputs flow correctly?                                                                                             | 15% |
+| **Template Compliance** | Are all Markdown files formatted according to the provided templates?                                                                                         | 15% |
 
 -----
 
