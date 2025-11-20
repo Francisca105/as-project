@@ -1,138 +1,188 @@
-***
+-----
 
 # Project Statement: Architecting a Distributed Storage System (Google Drive)
 
-## 1. Project Overview
+## 1\. Project Overview
+
 **Objective:**
 In this project, you will design the software architecture for a large-scale file storage and synchronization service similar to **Google Drive**. You will apply the **Attribute-Driven Design (ADD)** methodology to systematically transform requirements into a documented architecture.
 
 **The Twist:**
-You will not be working alone. You will utilize a **Large Language Model (LLM)** to act as your "Assistant Architect." You will be provided with a specific set of **Prompts** and **Templates**. Your role is to orchestrate the design process, feed the correct context to the LLM, enforce the use of specific templates for output, and crucially, **review and refine** the results.
+You will not be working alone. You will utilize a **Large Language Model (LLM)** to act as your "Assistant Architect." You will be provided with a specific set of **Prompts** and **Templates**.
 
-**Role:**
-* **You (The Student):** Lead Solution Architect. You make the final decisions, validate tradeoffs, and ensure the design meets the business goals.
-* **The LLM:** Junior Architect/Scribe. It generates drafts, lists requirements, and creates diagrams based on your instructions and constraints.
+**The Workflow (LLM vs. Expert):**
+Your role is to orchestrate the design process. For every step, there is a two-stage process:
 
----
+1.  **Drafting (`LLM-` files):** You feed the prompt and context to the LLM. The output is saved as an `LLM-` file.
+2.  **Refining (`Expert-` files):** You acting as the Lead Architect, review the LLM's output for errors, hallucinations, or suboptimal decisions. You edit and refine the content to create the definitive version, saved as an `Expert-` file. **The `Expert-` files are the mandatory inputs for subsequent steps.**
 
-## 2. Case Study Context
-You are designing a system with the following core characteristics (based on Chapter 15 of *System Design Interview*):
-* **Scale:** 10 Million Daily Active Users (DAU), 50M signed-up users.
-* **Core Features:** Upload/Download, File Sync (cross-device), File Revisions, Sharing, Notifications.
-* **Constraints:** 10GB max file size, strong encryption required, ACID compliance for metadata.
-* **Key Quality Attributes:** Reliability (No data loss), High Availability, Scalability, and Performance (Fast sync).
+-----
 
----
+## 2\. Case Study Context
 
-## 3. Methodology & Workflow
+You are designing a system based on **Chapter 15: Design Google Drive** of the provided *System Design Interview* materials.
+
+-----
+
+## 3\. Methodology & Workflow
 
 You will follow the ADD 3.0 lifecycle. You must execute the prompts in the order listed below.
 
-**How to use the files:**
-1.  **The Prompt (`XX-Prompt...`):** Copy this text into the LLM chat.
-2.  **The Context (`@Expert...`):** Replace these placeholders with the *actual content* you generated in previous steps.
-3.  **The Template (`@Template...`):** Paste the content of the specified template file into the chat so the LLM knows exactly how to format the output.
+**General Instructions:**
+
+  * **The Prompt:** Copy the text from the provided `XX-Prompt...` file.
+  * **The Context:** When a prompt asks for `@Expert...` files, you must provide the content of *your refined* `Expert-` files from the previous step, **not** the raw `LLM-` files.
+  * **The Template:** Paste the content of the specified `@Template...` file so the LLM knows exactly how to format the output.
 
 ### Phase 1: Architectural Drivers (Inputs)
-*Goal: Establish the "Backlog" of requirements using specific templates.*
+
+*Goal: Establish the "Backlog" of requirements. Save specific files into the `Requirements/` subdirectories.*
 
 1.  **Features:**
-    * **Action:** Run `02-PromptFeatures.md`.
-    * **Template:** Provide `TemplateFeatures.md`.
-    * **Output:** Save result as `LLMFeatures.md`.
+
+      * **Prompt:** `02-PromptFeatures.md` + `TemplateFeatures.md`.
+      * **Save:** `Requirements/Features/LLMFeatures.md`.
+      * **Action:** Review and refine based on Chapter 15.
+      * **Save:** `Requirements/Features/ExpertFeatures.md`.
 
 2.  **User Stories:**
-    * **Action:** Run `03-PromptUsersStories.md`.
-    * **Context:** Use `LLMFeatures.md`.
-    * **Template:** Provide `TemplateUserStories.md`.
-    * **Output:** Save result as `LLMUserStories.md`.
+
+      * **Prompt:** `03-PromptUsersStories.md` + Context: `ExpertFeatures.md` + `TemplateUserStories.md`.
+      * **Save:** `Requirements/UserStories/LLMUserStories.md`.
+      * **Action:** Review and refine.
+      * **Save:** `Requirements/UserStories/ExpertUserStories.md`.
 
 3.  **System Context:**
-    * **Action:** Run `04-PromptSystemContext.md`.
-    * **Template:** Provide `TemplateSystemContext.md` (ensure Mermaid diagram syntax is used).
-    * **Output:** Save result as `LLMSystemContext.md`.
+
+      * **Prompt:** `04-PromptSystemContext.md` + Context: `ExpertUserStories.md` + `TemplateSystemContext.md`.
+      * **Save:** `Requirements/SystemContext/LLMSystemContext.md`.
+      * **Action:** Validate the actors and diagram.
+      * **Save:** `Requirements/SystemContext/ExpertSystemContext.md`.
 
 4.  **Quality Attributes (QAs):**
-    * **Action:** Run `05-PromptQualityAttributes.md`.
-    * **Template:** Provide `TemplateQualityAttributes.md`.
-    * **Output:** Save result as `LLMQualityAttributes.md`.
+
+      * **Prompt:** `05-PromptQualityAttributes.md` + `TemplateQualityAttributes.md`.
+      * **Save:** `Requirements/QualityAttributes/LLMQualityAttributes.md`.
+      * **Action:** Review and refine.
+      * **Save:** `Requirements/QualityAttributes/ExpertQualityAttributes.md`.
 
 5.  **QA Scenarios:**
-    * **Action:** Run `06-PromptScenarios.md`.
-    * **Template:** Provide `TemplateQuality''quality''Scenarios.md`.
-    * **Output:** Save result as `LLMQuality[Attribute]Scenarios.md` (e.g., `LLMQualityAvailabilityScenarios.md`).
+
+      * **Prompt:** `06-PromptScenarios.md` + `TemplateQuality''quality''Scenarios.md`.
+      * **Save:** `Requirements/Scenarios/LLMQuality[Attribute]Scenarios.md`.
+      * **Action:** Ensure scenarios are concrete.
+      * **Save:** `Requirements/Scenarios/ExpertQuality[Attribute]Scenarios.md`.
 
 6.  **Constraints:**
-    * **Action:** Run `07-PromptConstraints.md`.
-    * **Template:** Provide `TemplateConstraints.md`.
-    * **Output:** Save result as `LLMConstraints.md`.
+
+      * **Prompt:** `07-PromptConstraints.md` + `TemplateConstraints.md`.
+      * **Save:** `Requirements/Constraints/LLMConstraints.md`.
+      * **Action:** Review and refine.
+      * **Save:** `Requirements/Constraints/ExpertConstraints.md`.
 
 7.  **Prioritization:**
-    * **Action:** Run `08-PromptPriorities.md`.
-    * **Template:** Provide `TemplatePriorities.md`.
-    * **Output:** Save result as `LLMPriorities.md`.
+
+      * **Prompt:** `08-PromptPriorities.md` + Context: All `Expert-` files + `TemplatePriorities.md`.
+      * **Save:** `Requirements/LLMPriorities.md`.
+      * **Action:** Adjust priorities based on business goals.
+      * **Save:** `Requirements/ExpertPriorities.md`.
 
 ### Phase 2: Planning & Setup
-*Goal: Define the roadmap and the document skeleton.*
+
+*Goal: Define the roadmap.*
 
 1.  **Iteration Plan:**
-    * **Action:** Run `09-PromptIterationPlan.md`.
-    * **Template:** Provide `TemplateIterationPlan.md`.
-    * **Output:** Save result as `LLMIterationPlan.md`.
+
+      * **Prompt:** `09-PromptIterationPlan.md` + Context: All `Expert-` requirements + `TemplateIterationPlan.md`.
+      * **Save:** `Architecture/Design/LLMIterationPlan.md`.
+      * **Action:** Review and refine the roadmap.
+      * **Save:** `Architecture/Design/ExpertIterationPlan.md`.
 
 2.  **Architecture Skeleton:**
-    * **Action:** Run `10-PromptArchitecture.md`.
-    * **Template:** Provide `TemplateArchitecture.md`.
-    * **Output:** Save result as `LLMArchitecture-0.md` (This is your empty starting document).
+
+      * **Prompt:** `10-PromptArchitecture.md` + `TemplateArchitecture.md`.
+      * **Save:** `Architecture/Design/LLMArchitecture-0.md`.
+      * **Action:** Ensure the structure is correct.
+      * **Save:** `Architecture/Design/ExpertArchitecture-0.md`.
 
 ### Phase 3: Execution (The Design Cycles)
-*Goal: Run the ADD Loop. You must perform **3 Design Iterations**.*
 
-For each iteration **N** (starting at 1):
-1.  **Action:** Run `11-PromptIteractions.md`.
-2.  **Context:** Provide the outputs from Phase 1 and the current `LLMArchitecture-(N-1).md`.
-3.  **Process Template:** Provide `TemplateIteration.md` to guide the step-by-step reasoning of the iteration.
-4.  **Result Template:** Provide `TemplateArchitecture.md` so the LLM knows how to update the main document.
-5.  **Review & Save:**
-    * Save the step-by-step reasoning as `LLMIteration-N.md`.
-    * Save the updated architecture document as `LLMArchitecture-N.md`.
+*Goal: Run the ADD Loop for 3 Iterations.*
 
----
+**For Iteration N (1 to 3):**
 
-## 4. Deliverables
+1.  **Prompt:** `11-PromptIteractions.md`.
+2.  **Context:** Provide `Expert-` requirements and the current `ExpertArchitecture-(N-1).md`.
+3.  **Templates:** Provide `TemplateIteration.md` and `TemplateArchitecture.md`.
+4.  **Output Handling:**
+      * **Log:** Save the LLM reasoning as `Architecture/Iterations/LLMIteration-N.md`.
+      * **Design:** Save the updated doc as `Architecture/Design/LLMArchitecture-N.md`.
+5.  **Refinement (Crucial Step):**
+      * Review the design decisions. Correct any technical flaws (e.g., incorrect sync logic, missing encryption).
+      * Save the refined log as `Architecture/Iterations/ExpertIteration-N.md`.
+      * Save the refined design as `Architecture/Design/ExpertArchitecture-N.md`.
 
-You must submit a repository or folder containing the following Markdown files, formatted exactly according to the templates provided:
+-----
 
-**1. Driver Artifacts:**
-* `LLMFeatures.md`
-* `LLMUserStories.md`
-* `LLMSystemContext.md`
-* `LLMQualityAttributes.md`
-* `LLMQuality[Attribute]Scenarios.md`
-* `LLMConstraints.md`
-* `LLMPriorities.md`
+## 4\. Deliverables & Repository Structure
 
-**2. Planning & Design Artifacts:**
-* `LLMIterationPlan.md`
-* `LLMIteration-1.md`, `LLMIteration-2.md`, `LLMIteration-3.md` (The reasoning logs).
-* `LLMArchitecture-Final.md` (The final state of the architecture after 3 iterations).
+You must submit a GitHub repository containing **both** the raw LLM outputs and your refined Expert versions, organized strictly as follows:
 
-**3. The Design Log (PDF):**
-* A brief report (1-2 pages) summarizing your experience.
-* **Crucial Requirement:** Identify one specific instance where the LLM proposed a design decision (e.g., a database choice, a sync strategy, or a diagram structure) that was **incorrect or suboptimal** for Google Drive's constraints. Explain how you corrected the LLM to align with the Case Study.
+```text
+AttributeDrivenDesign/
+└── GoogleDrive/
+    ├── Architecture/
+    │   ├── Design/
+    │   │   ├── ExpertArchitecture-0.md
+    │   │   ├── ExpertArchitecture-1.md
+    │   │   ├── ExpertArchitecture-2.md
+    │   │   ├── ExpertArchitecture-3.md (Final)
+    │   │   ├── ExpertIterationPlan.md
+    │   │   ├── LLMArchitecture-0.md
+    │   │   ├── ... (LLM versions)
+    │   │   └── LLMIterationPlan.md
+    │   └── Iterations/
+    │       ├── ExpertIteration-1.md
+    │       ├── ExpertIteration-2.md
+    │       ├── ExpertIteration-3.md
+    │       ├── LLMIteration-1.md
+    │       └── ... (LLM versions)
+    └── Requirements/
+        ├── Constraints/
+        │   ├── ExpertConstraints.md
+        │   └── LLMConstraints.md
+        ├── Features/
+        │   ├── ExpertFeatures.md
+        │   └── LLMFeatures.md
+        ├── QualityAttributes/
+        │   ├── ExpertQualityAttributes.md
+        │   └── LLMQualityAttributes.md
+        ├── Scenarios/
+        │   ├── ExpertQualityAvailabilityScenarios.md
+        │   ├── LLMQualityAvailabilityScenarios.md
+        │   └── ... (Other attributes)
+        ├── UserStories/
+        │   ├── ExpertUserStories.md
+        │   └── LLMUserStories.md
+        ├── CaseStudyDescription.md (Provided file)
+        ├── ExpertPriorities.md
+        ├── ExpertSystemContext.md
+        ├── LLMPriorities.md
+        └── LLMSystemContext.md
+```
 
----
+-----
 
-## 5. Evaluation Criteria
+## 5\. Evaluation Criteria
 
 | Criteria | Description | Weight |
 | :--- | :--- | :--- |
-| **Template Compliance** | Did the student strictly follow the provided Markdown templates for all deliverables? | 15% |
-| **Consistency** | Do the Drivers (Stories/Scenarios) align with the Google Drive Case Study? | 15% |
-| **ADD Process** | Did the team follow the iterative steps (Inputs $\to$ Plan $\to$ Design)? | 20% |
-| **Technical Soundness** | Are the architectural patterns chosen (e.g., Block Servers, Delta Sync, Encryption) appropriate? | 30% |
-| **Critical Thinking** | Evidence (in the Design Log) that the student actively managed/corrected the LLM. | 20% |
+| **Repository Structure** | Does the submission strictly follow the folder hierarchy and naming conventions (`LLM` vs `Expert`)? | 15% |
+| **Refinement Quality** | The difference between `LLM` and `Expert` files. Did the student catch hallucinations? Is the `Expert` version significantly more accurate to the case study? | 30% |
+| **Technical Soundness** | Does the final `ExpertArchitecture` address the complexity of Chapter 15 (e.g., Delta Sync, Block Servers, Cold Storage)? | 25% |
+| **ADD Compliance** | Did the student follow the ADD 3.0 inputs/outputs flow correctly? | 15% |
+| **Template Compliance** | Are all Markdown files formatted according to the provided templates? | 15% |
 
----
+-----
 
-**Good luck, Architects!**
+**Good luck, Architects\!**
