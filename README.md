@@ -92,9 +92,9 @@ You will follow the ADD 3.0 lifecycle. You must execute the prompts in the order
 1.  **Iteration Plan:**
 
       * **Prompt:** `09-PromptIterationPlan.md` + Context: All `Expert-` requirements + `TemplateIterationPlan.md`.
-      * **Save:** `Architecture/Design/LLMIterationPlan.md`.
+      * **Save:** `Architecture/LLMIterationPlan.md`.
       * **Action:** Review and refine the roadmap.
-      * **Save:** `Architecture/Design/ExpertIterationPlan.md`.
+      * **Save:** `Architecture/ExpertIterationPlan.md`.
 
 2.  **Architecture Skeleton:**
 
