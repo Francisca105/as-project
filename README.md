@@ -1,8 +1,12 @@
 # Project Statement: Architecting a Distributed Storage System (Google Drive)
 
-## 0\. Student & Tool Identification
+## 0\. Student, Tool & Consent Identification
 
-**Instructions:** Before starting, please fill in the table below. You must choose **one** of the allowed LLMs to act as your "Assistant Architect" for the entire project.
+**Instructions:** Before starting, please fill in the table below.
+
+1.  **Team:** Fill in your names and numbers.
+2.  **Tool:** Choose **one** of the allowed LLMs.
+3.  **Consent:** Read the **"Declaration of Consent"** at the bottom of this document. Type **"YES"** if you agree to participate in the research, or **"NO"** if you do not. Your choice has **no impact** on your grade.
 
 | Field | Details |
 | :--- | :--- |
@@ -12,6 +16,7 @@
 | **Student 2 Number** | `[REPLACE WITH NUMBER]` |
 | **Selected LLM** | `[CHOOSE ONE: Gemini / Claude / ChatGPT / DeepSeek]` |
 | **LLM Version** | `[REPLACE WITH VERSION, e.g., 1.5 Pro, 3.5 Sonnet, 4o, V3]` |
+| **Consent for Data Usage** | `[YES / NO]` |
 
 -----
 
@@ -131,7 +136,7 @@ You will follow the ADD 3.0 lifecycle. You must execute the prompts in the order
       * **Log:** Save the LLM reasoning as `Architecture/Iterations/LLMIteration-N.md`.
       * **Design:** Save the updated doc as `Architecture/Design/LLMArchitecture-N.md`.
 5.  **Refinement (Crucial Step):**
-      * Review the design decisions. Correct any technical flaws (e.g., incorrect sync logic, missing encryption, ignoring block servers).
+      * Review the design decisions. Correct any technical flaws (e.g., incorrect sync logic, missing encryption).
       * Save the refined log as `Architecture/Iterations/ExpertIteration-N.md`.
       * Save the refined design as `Architecture/Design/ExpertArchitecture-N.md`.
 
@@ -139,12 +144,12 @@ You will follow the ADD 3.0 lifecycle. You must execute the prompts in the order
 
 ## 4\. Deliverables & Repository Structure
 
-You must submit a GitHub repository containing **both** the raw LLM outputs and your refined Expert versions, organized strictly as follows. **Ensure the root `README.md` of your repository contains the "Student & Tool Identification" table.**
+You must submit a GitHub repository containing **both** the raw LLM outputs and your refined Expert versions, organized strictly as follows. **Ensure the root `README.md` of your repository contains the "Student, Tool & Consent Identification" table.**
 
 ```text
 AttributeDrivenDesign/
 └── GoogleDrive/
-    ├── README.md (Must include Student 1 & 2 Identification)
+    ├── README.md (Must include Student Identification Table)
     ├── Architecture/
     │   ├── ExpertIterationPlan.md
     │   ├── LLMIterationPlan.md
@@ -200,4 +205,16 @@ AttributeDrivenDesign/
 
 -----
 
-**Good luck, Architects\!**
+## Appendix: Declaration of Consent for Data Use in Research
+
+**Project Title:** Architecting a Distributed Storage System (Google Drive) with LLM Assistance
+**Research Purpose:** To analyze the effectiveness of Large Language Models (LLMs) in supporting software architecture education and the Attribute-Driven Design (ADD) process.
+
+By typing **"YES"** in the **Student & Tool Identification** table at the beginning of this document, you grant permission for the data generated during this course project to be collected and used for academic research purposes.
+
+**Conditions:**
+
+1.  **Data Scope:** Data collected includes prompt history, architecture documents, decision logs, and refined artifacts generated during this project.
+2.  **Anonymity:** All data will be strictly anonymized. Names, student numbers, and any other personal identifiers will be removed or hashed before the data is analyzed or published.
+3.  **Voluntary Participation:** Participation in this data collection is voluntary. Choosing "NO" will **not** affect your grade, evaluation, or standing in the course in any way.
+4.  **Usage:** The aggregated or anonymized results may be published in research papers, conference proceedings, or educational journals.
