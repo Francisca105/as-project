@@ -151,15 +151,13 @@ AttributeDrivenDesign/
 └── GoogleDrive/
     ├── README.md (Must include Student Identification Table)
     ├── Architecture/
-    │   ├── ExpertIterationPlan.md
-    │   ├── LLMIterationPlan.md
     │   ├── Design/
     │   │   ├── ExpertArchitecture-0.md
     │   │   ├── ... (Expert versions)
     │   │   ├── ExpertArchitecture-n.md (Final)
     │   │   ├── LLMArchitecture-0.md
     │   │   ├── ... (LLM versions)
-    │   │   └── LLMArchitecture-0.md
+    │   │   └── LLMArchitecture-n.md
     │   └── Iterations/
     │       ├── ExpertIteration-1.md
     │       ├── ... (Expert versions)
@@ -168,27 +166,30 @@ AttributeDrivenDesign/
     │       ├── ... (LLM versions)
     │       └── LLMIteration-n.md
     └── Requirements/
-        ├── Constraints/
-        │   ├── ExpertConstraints.md
-        │   └── LLMConstraints.md
-        ├── Features/
-        │   ├── ExpertFeatures.md
-        │   └── LLMFeatures.md
-        ├── QualityAttributes/
-        │   ├── ExpertQualityAttributes.md
-        │   └── LLMQualityAttributes.md
-        ├── Scenarios/
-        │   ├── ExpertQualityAvailabilityScenarios.md
-        │   ├── LLMQualityAvailabilityScenarios.md
-        │   └── ... (Other attributes)
-        ├── UserStories/
-        │   ├── ExpertUserStories.md
-        │   └── LLMUserStories.md
-        ├── CaseStudyDescription.md (Provided file)
-        ├── ExpertPriorities.md
-        ├── ExpertSystemContext.md
-        ├── LLMPriorities.md
-        └── LLMSystemContext.md
+    │   ├── Constraints/
+    │   │   ├── ExpertConstraints.md
+    │   │   └── LLMConstraints.md
+    │   ├── Features/
+    │   │   ├── ExpertFeatures.md
+    │   │   └── LLMFeatures.md
+    │   ├── QualityAttributes/
+    │   │   ├── ExpertQualityAttributes.md
+    │   │   └── LLMQualityAttributes.md
+    │   ├── Scenarios/
+    │   │   ├── ExpertQualityAvailabilityScenarios.md
+    │   │   ├── LLMQualityAvailabilityScenarios.md
+    │   │   └── ... (Other attributes)
+    │   ├── SystemContext/
+    │   │   ├── ExpertSystemContext.md
+    │   │   └── LLMSystemContext.md
+    │   ├── UserStories/
+    │   │   ├── ExpertUserStories.md
+    │   │   └── LLMUserStories.md
+    │   ├── CaseStudyDescription.md (Provided file)
+    │   ├── ExpertPriorities.md
+    │   └── LLMPriorities.md
+    │────── ExpertIterationPlan.md
+    └────── LLMIterationPlan.md
 ```
 
 -----
