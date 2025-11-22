@@ -125,9 +125,9 @@ You will follow the ADD 3.0 lifecycle. You must execute the prompts in the order
 
 ### Phase 3: Execution (The Design Cycles)
 
-*Goal: Run the ADD Loop for 3 Iterations.*
+*Goal: Run the ADD Loop for the number N of iterations defined in the Iteration Plan.*
 
-**For Iteration N (1 to 3):**
+**For Iteration N (1 to N):**
 
 1.  **Prompt:** `11-PromptIteractions.md`.
 2.  **Context:** Provide `Expert-` requirements and the current `ExpertArchitecture-(N-1).md`.
