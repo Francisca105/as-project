@@ -209,13 +209,13 @@ AttributeDrivenDesign/
 ## Appendix: Declaration of Consent for Data Use in Research
 
 **Project Title:** Architecting a Distributed Storage System (Google Drive) with LLM Assistance
-**Research Purpose:** To analyze the effectiveness of Large Language Models (LLMs) in supporting software architecture education and the Attribute-Driven Design (ADD) process.
+**Research Purpose:** To analyze the effectiveness of Large Language Models (LLMs) in supporting software architecture and the Attribute-Driven Design (ADD) process.
 
 By typing **"YES"** in the **Student & Tool Identification** table at the beginning of this document, you grant permission for the data generated during this course project to be collected and used for academic research purposes.
 
 **Conditions:**
 
 1.  **Data Scope:** Data collected includes prompt history, architecture documents, decision logs, and refined artifacts generated during this project.
-2.  **Anonymity:** All data will be strictly anonymized. Names, student numbers, and any other personal identifiers will be removed or hashed before the data is analyzed or published.
+2.  **Anonymity:** All data will be strictly anonymized. Names, student numbers, and any other personal identifiers will be removed or hashed before the data is analyzed.
 3.  **Voluntary Participation:** Participation in this data collection is voluntary. Choosing "NO" will **not** affect your grade, evaluation, or standing in the course in any way.
 4.  **Usage:** The aggregated or anonymized results may be published in research papers, conference proceedings, or educational journals.
