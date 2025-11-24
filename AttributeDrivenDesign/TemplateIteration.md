@@ -61,23 +61,11 @@ Next steps:
 
 We have documented the design decisions in the Architecture document, organized into five categories:
 
-1. Architectural Patterns:
+1. ...:
    - 
    - 
 
-2. Technology Choices:
-   - 
-   - 
-
-3. Integration Approaches:
-   - 
-   - 
-
-4. Security Considerations:
-   - 
-   - 
-
-5. Scalability Decisions:
+2. ...:
    - 
    - 
 
@@ -94,4 +82,5 @@ Each decision includes:
 Please review the current progress and let me know if you'd like to:
 1. Make any adjustments to the design decisions
 2. Proceed with the analysis of the current design
+
 3. Move forward with the next iteration 
