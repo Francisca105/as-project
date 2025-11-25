@@ -1,8 +1,6 @@
-# Iteration Plan
+# Round Plan
 
-.
-
-## Iteration 1: 
+## Round 1: 
 
 **Goal**: .
 
@@ -13,7 +11,10 @@
 - Quality Attribute Scenarios:
   - 
 
-## Iteration 2: 
+- Constraints
+  - 
+
+## Round 2: 
 
 **Goal**: .
 
@@ -22,6 +23,9 @@
   - 
 
 - Quality Attribute Scenarios:
+  - 
+
+- Constraints
   - 
 
 ## Notes
