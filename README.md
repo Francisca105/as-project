@@ -8,15 +8,14 @@
 2.  **Tool:** Choose **one** of the allowed LLMs.
 3.  **Consent:** Read the **"Declaration of Consent"** at the bottom of this document. Type **"YES"** if you agree to participate in the research, or **"NO"** if you do not. Your choice has **no impact** on your grade.
 
-| Field | Details |
-| :--- | :--- |
-| **Student 1 Name** | `[REPLACE WITH NAME]` |
-| **Student 1 Number** | `[REPLACE WITH NUMBER]` |
-| **Student 2 Name** | `[REPLACE WITH NAME]` |
-| **Student 2 Number** | `[REPLACE WITH NUMBER]` |
-| **Selected LLM** | `[CHOOSE ONE: Gemini / Claude / ChatGPT / DeepSeek]` |
-| **LLM Version** | `[REPLACE WITH VERSION, e.g., 1.5 Pro, 3.5 Sonnet, 4o, V3]` |
-| **Consent for Data Usage** | `[YES / NO]` |
+| Field                      | Details                                                                                      |
+|:---------------------------|:---------------------------------------------------------------------------------------------|
+| **Student 1 Name**         | `[REPLACE WITH NAME]`                                                                        |
+| **Student 1 Number**       | `[REPLACE WITH NUMBER]`                                                                      |
+| **Student 2 Name**         | `[REPLACE WITH NAME]`                                                                        |
+| **Student 2 Number**       | `[REPLACE WITH NUMBER]`                                                                      |
+| **LLM**                    | `[GROUP_NUMBER MOD 4: ChatGPT 5.1 (0) / Claude 4.5 (1) / DeepSeek 3.2 (2) / Gemini 3.0 (3)]` |
+| **Consent for Data Usage** | `[YES / NO]`                                                                                 |
 
 -----
 
@@ -60,7 +59,7 @@ You will follow the ADD 3.0 lifecycle. You must execute the prompts in the order
 1.  **Features:**
       * **Prompt:** `02-PromptFeatures.md` + `TemplateFeatures.md`.
       * **Save:** `Requirements/Features/LLMFeatures.md`.
-      * **Action:** Review and refine based on Chapter 15.
+      * **Action:** Review and refine based on case study.
       * **Save:** `Requirements/Features/ExpertFeatures.md`.
 
 2.  **User Stories:**
@@ -184,18 +183,6 @@ AttributeDrivenDesign/
     │   │   └── LLMUserStories.md
     │   └── CaseStudyDescription.md (Provided file)
 ````
-
------
-
-## 5\. Evaluation Criteria
-
-| Criteria | Description | Weight |
-| :--- | :--- | :--- |
-| **Repository Structure** | Does the submission strictly follow the folder hierarchy and naming conventions (`LLM` vs `Expert`)? | 15% |
-| **Refinement Quality** | The difference between `LLM` and `Expert` files. Did the students catch hallucinations? Is the `Expert` version significantly more accurate to the case study? | 30% |
-| **Technical Soundness** | Does the final `ExpertArchitecture` address the complexity of Chapter 15? | 25% |
-| **ADD Compliance** | Did the students follow the ADD 3.0 inputs/outputs flow correctly? | 15% |
-| **Template Compliance** | Are all Markdown files formatted according to the provided templates? | 15% |
 
 -----
 

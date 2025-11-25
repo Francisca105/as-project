@@ -8,20 +8,24 @@
    - [User Story Priorities](#user-story-priorities)
    - [Quality Attribute Scenario Priorities](#quality-attribute-scenario-priorities)
    - [Architectural Constraints](#architectural-constraints)
-4. [Views of the module viewtype](#4-Views-module-viewtype)
+   - [Architectural Priorities](#architectural-priorities)
+4. [Views of the module viewtype](#4-views-of-the-module-viewtype)
    - [Decomposition View](#decomposition-view)
-   - [Uses View]
-5. [Views of the component-and-connector viewtype](#5-Views-componente-and-connector-viewtype)
-   - [xxx](#xxx)
-6. [Views of the allocation viewtype](#6-views-allocation-viewtype)
-   - [xxx](#xxx)
+   - [Other Module Views](#other-module-views)
+5. [Views of the component-and-connector viewtype](#5-views-of-the-component-and-connector-viewtype)
+   - [Component-and-Connector View](#component-and-connector-view)
+   - [Other component-and-connector views](#other-component-and-connector-views)
+6. [Views of the allocation viewtype](#6-views-of-the-allocation-viewtypee)
+   - [Deployment view](#deployment-view)
+   - [Work Assignemnt view](#work-assignment-view)
+   - [Install view](#install-view)
 7. [Sequence Diagrams](#7-sequence-diagrams)
-   - [High Priority User Stories](#71-high-priority-user-stories)
-   - [High Priority Quality Attribute Scenarios](#72-high-priority-quality-attribute-scenarios)
+   - [High Priority User Stories](#high-priority-user-stories)
+   - [High Priority Quality Attribute Scenarios](#high-priority-quality-attribute-scenarios)
 8. [Interfaces](#8-interfaces)
-   - [Order Service](#81-order-service)
+   - [xxx]
 9. [Design Decisions](#9-design-decisions)
-   - [xxx](#91-xxx)
+   - [xxx]
 
 ## 1. Introduction
 
@@ -64,6 +68,13 @@ graph TD
 |  |  |  |  |
 |  |  |  |  |
 
+### Architectural Constraints
+
+| ID | Constraint | Priority |
+|----|------------|----------|
+|  |            |  |
+|  |            |  |
+
 ### Architectural Priorities
 
 | ID | Driver | Priority |
@@ -73,63 +84,81 @@ graph TD
 
 ## 4. Views of the module viewtype
 
+### Decomposition View
+
 ```mermaid
 classDiagram
 ```
-
-## Viewtype Descriptions
-
-| Viewtype | Description |
-|----------|-------------|
-|   |   |
-|   |   |
-
-## Key Relationships
-
-1. **is-part-of**: 
-2. **uses**:
-3. **allowed-to-use**:
-4. **generalization**:
-
-## Modules Responsibilities
+#### Modules Responsibilities
 
 | Module | Responsibilities |
 |--------|------------------|
 |        | -  |
 |        | -  |
 
-## External System Integration
-
+### Other Module Views
 
 ## 5. Views of the component-and-connector viewtype
+
+### Component-and-connector view
 
 ```mermaid
 graph TD
 ```
 
-### Componente-and-connector Responsibilities
+#### Component-and-connector Responsibilities
 
 | Component-and-Connector | Responsibilities | Architectural Style |
 |-------------------------|------------------|---------------------|
 |                         | -  | - |
 |                         | -  | - |
 
+### Other component-and-connector views
+
+
 ## 6. Views of the allocation viewtype
+
+### Deployment view
 
 ```mermaid
 classDiagram
 ```
 
-#### xxx Components
+#### Deployment
 
-| Allocation Type | Software Element | Environmental element |
-|-----------------|------------------|-----------------------|
-|                 | -                | -                     |
-|                 | -                | -                     |
+| Software Element | Required | Environmental element | Provided |
+|------------------|----------|-----------------------|----------|
+|-                | -         | -                     | -        |
+
+### Work Assignment view
+
+```mermaid
+classDiagram
+```
+#### Work Assignment
+
+| Software Element | Required | Environmental element | Provided |
+|------------------|----------|-----------------------|----------|
+|-                | -         | -                     | -        |
+
+
+### Install view
+
+```mermaid
+classDiagram
+```
+
+
+#### Install
+
+| Software Element | Required | Environmental element | Provided |
+|------------------|----------|-----------------------|----------|
+|-                | -         | -                     | -        |
+
 
 ## 7. Sequence Diagrams
 
-### 7.1 High Priority User Stories
+### High Priority User Stories
 
 #### US001:
 
@@ -137,7 +166,7 @@ classDiagram
 sequenceDiagram
 ```
 
-### 7.2 High Priority Quality Attribute Scenarios
+### High Priority Quality Attribute Scenarios
 
 #### QAS001:
 
