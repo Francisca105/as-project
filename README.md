@@ -38,7 +38,7 @@ Your role (as the Lead Architects) is to orchestrate the design process. For eve
 
 ## 2\. Case Study Context
 
-You are designing a system based on **Chapter 15: Design Google Drive** of the provided *System Design Interview* materials.
+You are designing a system based on **Chapter 15: Design Google Drive** of the provided *System Design Interview* materials (`CaseStudyDescription.md`).
 
 -----
 
@@ -51,55 +51,50 @@ You will follow the ADD 3.0 lifecycle. You must execute the prompts in the order
   * **The Prompt:** Copy the text from the provided `XX-Prompt...` file.
   * **The Context:** When a prompt asks for `@Expert...` files, you must provide the content of *your refined* `Expert-` files from the previous step, **not** the raw `LLM-` files.
   * **The Template:** Paste the content of the specified `@Template...` file so the LLM knows exactly how to format the output.
+  * **The Persona:** Initialize the chat with `01-SoftwareArchitectPersona.md`.
 
 ### Phase 1: Architectural Drivers (Inputs)
 
 *Goal: Establish the "Backlog" of requirements. Save specific files into the `Requirements/` subdirectories.*
 
 1.  **Features:**
-
       * **Prompt:** `02-PromptFeatures.md` + `TemplateFeatures.md`.
       * **Save:** `Requirements/Features/LLMFeatures.md`.
       * **Action:** Review and refine based on Chapter 15.
       * **Save:** `Requirements/Features/ExpertFeatures.md`.
 
 2.  **User Stories:**
-
       * **Prompt:** `03-PromptUsersStories.md` + Context: `ExpertFeatures.md` + `TemplateUserStories.md`.
       * **Save:** `Requirements/UserStories/LLMUserStories.md`.
       * **Action:** Review and refine.
       * **Save:** `Requirements/UserStories/ExpertUserStories.md`.
 
 3.  **System Context:**
-
       * **Prompt:** `04-PromptSystemContext.md` + Context: `ExpertUserStories.md` + `TemplateSystemContext.md`.
       * **Save:** `Requirements/SystemContext/LLMSystemContext.md`.
       * **Action:** Validate the actors and diagram.
       * **Save:** `Requirements/SystemContext/ExpertSystemContext.md`.
 
 4.  **Quality Attributes (QAs):**
-
       * **Prompt:** `05-PromptQualityAttributes.md` + `TemplateQualityAttributes.md`.
       * **Save:** `Requirements/QualityAttributes/LLMQualityAttributes.md`.
       * **Action:** Review and refine.
       * **Save:** `Requirements/QualityAttributes/ExpertQualityAttributes.md`.
 
 5.  **QA Scenarios:**
-
       * **Prompt:** `06-PromptScenarios.md` + `TemplateQuality''quality''Scenarios.md`.
+      * **Note:** You must run this for each relevant quality (e.g., Availability, Performance, Security).
       * **Save:** `Requirements/Scenarios/LLMQuality[Attribute]Scenarios.md`.
       * **Action:** Ensure scenarios are concrete.
       * **Save:** `Requirements/Scenarios/ExpertQuality[Attribute]Scenarios.md`.
 
 6.  **Constraints:**
-
       * **Prompt:** `07-PromptConstraints.md` + `TemplateConstraints.md`.
       * **Save:** `Requirements/Constraints/LLMConstraints.md`.
       * **Action:** Review and refine.
       * **Save:** `Requirements/Constraints/ExpertConstraints.md`.
 
 7.  **Prioritization:**
-
       * **Prompt:** `08-PromptPriorities.md` + Context: All `Expert-` files + `TemplatePriorities.md`.
       * **Save:** `Requirements/LLMPriorities.md`.
       * **Action:** Adjust priorities based on business goals.
@@ -107,37 +102,35 @@ You will follow the ADD 3.0 lifecycle. You must execute the prompts in the order
 
 ### Phase 2: Planning & Setup
 
-*Goal: Define the roadmap.*
+*Goal: Define the roadmap and initial structure.*
 
-1.  **Iteration Plan:**
-
-      * **Prompt:** `09-PromptIterationPlan.md` + Context: All `Expert-` requirements + `TemplateIterationPlan.md`.
-      * **Save:** `Architecture/LLMIterationPlan.md`.
-      * **Action:** Review and refine the roadmap.
-      * **Save:** `Architecture/ExpertIterationPlan.md`.
+1.  **Design Plan (Roadmap):**
+      * **Prompt:** `09-PromptDesignPlan.md` + Context: All `Expert-` requirements + `TemplateDesignPlan.md`.
+      * **Save:** `Architecture/LLMDesignPlan.md`.
+      * **Action:** Review and refine the roadmap (Round goals).
+      * **Save:** `Architecture/ExpertDesignPlan.md`.
 
 2.  **Architecture Skeleton:**
-
       * **Prompt:** `10-PromptArchitecture.md` + `TemplateArchitecture.md`.
       * **Save:** `Architecture/Design/LLMArchitecture-0.md`.
       * **Action:** Ensure the structure is correct.
       * **Save:** `Architecture/Design/ExpertArchitecture-0.md`.
 
-### Phase 3: Execution (The Design Cycles)
+### Phase 3: Execution (The Design Rounds)
 
-*Goal: Run the ADD Loop for the number N of iterations defined in the Iteration Plan.*
+*Goal: Run the ADD Loop for the number N of Rounds defined in the Design Plan.*
 
-**For Iteration N (1 to N):**
+**For Round N (1 to N):**
 
-1.  **Prompt:** `11-PromptIteractions.md`.
-2.  **Context:** Provide `Expert-` requirements and the current `ExpertArchitecture-(N-1).md`.
-3.  **Templates:** Provide `TemplateIteration.md` and `TemplateArchitecture.md`.
+1.  **Prompt:** `11-PromptRound.md`.
+2.  **Context:** Provide `Expert-` requirements, `ExpertDesignPlan.md`, and the current `ExpertArchitecture-(N-1).md`.
+3.  **Templates:** Provide `TemplateRound.md` and `TemplateArchitecture.md`.
 4.  **Output Handling:**
-      * **Log:** Save the LLM reasoning as `Architecture/Iterations/LLMIteration-N.md`.
+      * **Log:** Save the LLM reasoning (ADD Steps 1-7) as `Architecture/Rounds/LLMRound-N.md`.
       * **Design:** Save the updated doc as `Architecture/Design/LLMArchitecture-N.md`.
 5.  **Refinement (Crucial Step):**
       * Review the design decisions. Correct any technical flaws (e.g., incorrect sync logic, missing encryption).
-      * Save the refined log as `Architecture/Iterations/ExpertIteration-N.md`.
+      * Save the refined log as `Architecture/Rounds/ExpertRound-N.md`.
       * Save the refined design as `Architecture/Design/ExpertArchitecture-N.md`.
 
 -----
@@ -151,6 +144,8 @@ AttributeDrivenDesign/
 └── GoogleDrive/
     ├── README.md (Must include Student Identification Table)
     ├── Architecture/
+    │   ├── ExpertDesignPlan.md
+    │   ├── LLMDesignPlan.md
     │   ├── Design/
     │   │   ├── ExpertArchitecture-0.md
     │   │   ├── ... (Expert versions)
@@ -158,14 +153,16 @@ AttributeDrivenDesign/
     │   │   ├── LLMArchitecture-0.md
     │   │   ├── ... (LLM versions)
     │   │   └── LLMArchitecture-n.md
-    │   └── Iterations/
-    │       ├── ExpertIteration-1.md
+    │   └── Rounds/
+    │       ├── ExpertRound-1.md
     │       ├── ... (Expert versions)
-    │       ├── ExpertIteration-n.md
-    │       ├── LLMIteration-1.md
+    │       ├── ExpertRound-n.md
+    │       ├── LLMRound-1.md
     │       ├── ... (LLM versions)
-    │       └── LLMIteration-n.md
+    │       └── LLMRound-n.md
     └── Requirements/
+    │   ├── ExpertPriorities.md
+    │   ├── LLMPriorities.md
     │   ├── Constraints/
     │   │   ├── ExpertConstraints.md
     │   │   └── LLMConstraints.md
@@ -185,12 +182,8 @@ AttributeDrivenDesign/
     │   ├── UserStories/
     │   │   ├── ExpertUserStories.md
     │   │   └── LLMUserStories.md
-    │   ├── CaseStudyDescription.md (Provided file)
-    │   ├── ExpertPriorities.md
-    │   └── LLMPriorities.md
-    │────── ExpertIterationPlan.md
-    └────── LLMIterationPlan.md
-```
+    │   └── CaseStudyDescription.md (Provided file)
+````
 
 -----
 
@@ -219,3 +212,5 @@ By typing **"YES"** in the **Student & Tool Identification** table at the beginn
 2.  **Anonymity:** All data will be strictly anonymized. Names, student numbers, and any other personal identifiers will be removed or hashed before the data is analyzed.
 3.  **Voluntary Participation:** Participation in this data collection is voluntary. Choosing "NO" will **not** affect your grade, evaluation, or standing in the course in any way.
 4.  **Usage:** The aggregated or anonymized results may be published in research papers, conference proceedings, or educational journals.
+
+<!-- end list -->
