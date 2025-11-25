@@ -1,4 +1,4 @@
-# Event Ticket Booking System - Architecture Document
+# Architecture Document
 
 ## Table of Contents
 
@@ -9,8 +9,9 @@
    - [Quality Attribute Scenario Priorities](#quality-attribute-scenario-priorities)
    - [Architectural Constraints](#architectural-constraints)
 4. [Views of the module viewtype](#4-Views-module-viewtype)
-   - [xxx](#xxx)
-5. [Views of the componente-and-connector viewtype](#5-Views-componente-and-connector-viewtype)
+   - [Decomposition View](#decomposition-view)
+   - [Uses View]
+5. [Views of the component-and-connector viewtype](#5-Views-componente-and-connector-viewtype)
    - [xxx](#xxx)
 6. [Views of the allocation viewtype](#6-views-allocation-viewtype)
    - [xxx](#xxx)
@@ -63,12 +64,12 @@ graph TD
 |  |  |  |  |
 |  |  |  |  |
 
-### Architectural Concern Priorities
+### Architectural Priorities
 
-| ID | Concern | Priority |
-|----|---------|----------|
-|  |  |  |
-|  |  |  |
+| ID | Driver | Priority |
+|----|--------|----------|
+|  |        |  |
+|  |        |  |
 
 ## 4. Views of the module viewtype
 
@@ -85,16 +86,22 @@ classDiagram
 
 ## Key Relationships
 
-1. **xxx**: xxx
+1. **is-part-of**: 
+2. **uses**:
+3. **allowed-to-use**:
+4. **generalization**:
+
+## Modules Responsibilities
+
+| Module | Responsibilities |
+|--------|------------------|
+|        | -  |
+|        | -  |
 
 ## External System Integration
 
-### xxx
-- xxx
 
-## 5. Views of the componente-and-connector viewtype
-
-xxx
+## 5. Views of the component-and-connector viewtype
 
 ```mermaid
 graph TD
@@ -102,14 +109,12 @@ graph TD
 
 ### Componente-and-connector Responsibilities
 
-| Componente-And-Connector | Responsibilities |
-|----------------|------------------|
-|  | -  |
-|  | -  |
+| Component-and-Connector | Responsibilities | Architectural Style |
+|-------------------------|------------------|---------------------|
+|                         | -  | - |
+|                         | -  | - |
 
 ## 6. Views of the allocation viewtype
-
-### 6.1 xxx
 
 ```mermaid
 classDiagram
@@ -117,46 +122,35 @@ classDiagram
 
 #### xxx Components
 
-| Component | Responsibilities |
-|-----------|------------------|
-|  | -  |
-|  | -  |
+| Allocation Type | Software Element | Environmental element |
+|-----------------|------------------|-----------------------|
+|                 | -                | -                     |
+|                 | -                | -                     |
 
 ## 7. Sequence Diagrams
 
 ### 7.1 High Priority User Stories
 
-#### US001: xxx
+#### US001:
 
 ```mermaid
 sequenceDiagram
 ```
-
-xxx
 
 ### 7.2 High Priority Quality Attribute Scenarios
 
-#### QAS001: xxx
+#### QAS001:
 
 ```mermaid
 sequenceDiagram
 ```
 
-xxx
-
 ## 8. Interfaces
 
-### 8.1 xxx
-
-#### xxx
-```typescript
-```
 
 ## 9. Design Decisions
 
-### 9.1 xxx
-
-| Driver | Decision | Rationale | Discarded Alternative |
-|--------|----------|-----------|----------------------|
-|  |  |  |  |
-|  |  |  |  |
+| Driver | Decision | Rationale | Alternatives and trade-off |
+|--------|----------|-----------|----------------------------|
+| -      | -        | -         | -                          |
+| -      | -        | -         | -                          |

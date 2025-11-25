@@ -1,5 +1,3 @@
-# LLMConstraints.md
-
 # Architectural Constraints
 
 ## C-1: 
