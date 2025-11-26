@@ -83,7 +83,7 @@ You will follow the ADD 3.0 lifecycle. You must execute the prompts in the order
       * **Save:** `Requirements/QualityAttributes/ExpertQualityAttributes.md`.
 
 5.  **QA Scenarios:**
-      * **Prompt:** `06-PromptScenarios.md` + Context: `TemplateQuality[QualityName]Scenarios.md`.
+      * **Prompt:** `06-PromptScenarios.md` + Context: `TemplateQuality[QualityName]Scenarios.md` +  `ExpertQualityAttributes.md` + `ExpertUserStories.md` + `ExpertSystemContext.md`.
       * **Note:** You must run this for each relevant quality attribute (e.g., Availability, Performance, Security).
       * **Save:** `Requirements/Scenarios/LLMQuality[QualityName]Scenarios.md`.
       * **Action:** Ensure scenarios are concrete.
