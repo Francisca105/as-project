@@ -5,7 +5,7 @@ In this chapter, you are asked to design Google Drive .
 Let us take a moment to understand Google Drive before jumping into the design .
 Google Drive is a **file storage and synchronization service** that helps you store documents, photos, videos, and other files in the cloud .
 You can access your files from any computer, smartphone, and tablet .
-You can easily share those files with friends, family, and coworkers[1, 7].
+You can easily share those files with friends, family, and coworkers.
 Figure 15-1 and 15-2 show what Google drive looks like on a browser and mobile application, respectively .
 
 <p align="center">
@@ -98,7 +98,7 @@ Two types of uploads are supported :
 * **Resumable upload**: Use this upload type when the file size is large and there is a high chance of network interruption .
 
 An example of resumable upload API is: `https://api.example.com/files/upload?uploadType=resumable` .
-A resumable upload is achieved by the following 3 steps[2, 144]:
+A resumable upload is achieved by the following 3 steps:
 * Send the initial request to retrieve the resumable URL .
 * Upload the data and monitor upload state .
 * If upload is disturbed, resume the upload .
@@ -130,7 +130,7 @@ Figure 15-5 shows an example of sharding based on `user_id` .
 
 Although sharding fixes the immediate capacity problem, you are still worried about potential data losses in case of storage server outage .
 Many leading companies use **Amazon S3** for storage .
-Amazon S3 is an object storage service that offers industry-leading scalability, data availability, security, and performance[3, 184].
+Amazon S3 is an object storage service that offers industry-leading scalability, data availability, security, and performance.
 Amazon S3 supports **same-region and cross-region replication** .
 Redundant files are stored in multiple regions to guard against data loss and ensure availability .
 A **bucket** is like a folder in file systems .
@@ -169,7 +169,7 @@ In Figure 15-8, user 1 and user 2 tries to update the same file at the same time
   <img src="https://github.com/tecnico-softarch/template/blob/main/img/Figure%2015-9.png" alt="Figure 15-9: Three-stage diagram showing User 1's update synced and User 2's update conflicting"/>
 </p>
 
-While multiple users are editing the same document at the same, it is challenging to keep the document synchronized. Interested readers should refer to the reference material [4] [5].
+While multiple users are editing the same document at the same, it is challenging to keep the document synchronized. Interested readers should refer to the reference material.
 
 ### High-level design
 
@@ -200,7 +200,7 @@ In this section, we will take a close look at the following: block servers, meta
 ### Block servers
 
 Two optimizations are proposed to minimize the amount of network traffic being transmitted :
-* **Delta sync**: When a file is modified, only **modified blocks** are synced instead of the whole file[7, 8, 291].
+* **Delta sync**: When a file is modified, only **modified blocks** are synced instead of the whole file.
 * **Compression**: Applying compression on blocks can significantly reduce the data size .
 
 Block servers do the heavy lifting work for uploading files .
@@ -231,7 +231,7 @@ To achieve strong consistency, we must ensure the following :
 * Data in cache replicas and the master is consistent .
 * **Invalidate caches on database write** to ensure cache and database hold the same value .
 
-Relational databases are chosen because they natively support the **ACID** (Atomicity, Consistency, Isolation, Durability) properties[9, 347, 349].
+Relational databases are chosen because they natively support the **ACID** (Atomicity, Consistency, Isolation, Durability) properties.
 
 ### Metadata database
 
@@ -315,7 +315,7 @@ Three techniques are proposed to reduce storage costs :
 2.  **Adopt an intelligent data backup strategy** :
     * **Set a limit**: Set a limit for the number of versions to store; the oldest version is replaced when the limit is reached .
     * **Keep valuable versions only**: Limit the number of saved versions for frequently edited documents, giving more weight to recent versions .
-3.  **Moving infrequently used data to cold storage** : Cold data (not active for months or years) is moved to cheaper cold storage like Amazon S3 Glacier[11, 525, 526].
+3.  **Moving infrequently used data to cold storage** : Cold data (not active for months or years) is moved to cheaper cold storage like Amazon S3 Glacier.
 
 ### Failure Handling
 
@@ -353,26 +353,16 @@ Another evolution is moving online/offline logic to a separate service, called a
 
 ## Reference materials
 
-[1] Google Drive: https://www.google.com/drive/
-
-[2] Upload file data: https://developers.google.com/drive/api/v2/manage-uploads
-
-[3] Amazon S3: https://aws.amazon.com/s3
-
-[4] Differential Synchronization https://neil.fraser.name/writing/sync/
-
-[5] Differential Synchronization youtube talk https://www.youtube.com/watch?v=S2Hp_1jqpY8
-
-[6] How We've Scaled Dropbox: https://youtu.be/PE4gwstWhmc
-
-[7] Tridgell, A., & Mackerras, P. (1996). The rsync algorithm.
-
-[8] Librsync. (n.d.). Retrieved April 18, 2015, from https://github.com/librsync/librsync
-
-[9] ACID: https://en.wikipedia.org/wiki/ACID
-
-[10] Dropbox security white paper: https://www.dropbox.com/static/business/resources/Security Whitepaper.pdf
-
+[1] Google Drive: https://www.google.com/drive/<br>
+[2] Upload file data: https://developers.google.com/drive/api/v2/manage-uploads<br>
+[3] Amazon S3: https://aws.amazon.com/s3<br>
+[4] Differential Synchronization https://neil.fraser.name/writing/sync/<br>
+[5] Differential Synchronization youtube talk https://www.youtube.com/watch?v=S2Hp_1jqpY8<br>
+[6] How We've Scaled Dropbox: https://youtu.be/PE4gwstWhmc<br>
+[7] Tridgell, A., & Mackerras, P. (1996). The rsync algorithm.<br>
+[8] Librsync. (n.d.). Retrieved April 18, 2015, from https://github.com/librsync/librsync<br>
+[9] ACID: https://en.wikipedia.org/wiki/ACID<br>
+[10] Dropbox security white paper: https://www.dropbox.com/static/business/resources/Security Whitepaper.pdf<br>
 [11] Amazon S3 Glacier: https://aws.amazon.com/glacier/faqs/ 
 
 ---
