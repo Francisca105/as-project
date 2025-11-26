@@ -59,7 +59,7 @@ You will follow the ADD 3.0 lifecycle. You must execute the prompts in the order
 *Goal: Establish the "Backlog" of requirements. Save specific files into the `Requirements/` subdirectories.*
 
 1.  **Features:**
-      * **Prompt:** `02-PromptFeatures.md` + `TemplateFeatures.md`.
+      * **Prompt:** `02-PromptFeatures.md` + Context: `TemplateFeatures.md`.
       * **Save:** `Requirements/Features/LLMFeatures.md`.
       * **Action:** Review and refine based on case study.
       * **Save:** `Requirements/Features/ExpertFeatures.md`.
@@ -77,20 +77,20 @@ You will follow the ADD 3.0 lifecycle. You must execute the prompts in the order
       * **Save:** `Requirements/SystemContext/ExpertSystemContext.md`.
 
 4.  **Quality Attributes (QAs):**
-      * **Prompt:** `05-PromptQualityAttributes.md` + `TemplateQualityAttributes.md`.
+      * **Prompt:** `05-PromptQualityAttributes.md` + Context:  `ExpertUserStories.md` + `ExpertSystemContext.md` + `TemplateQualityAttributes.md`.
       * **Save:** `Requirements/QualityAttributes/LLMQualityAttributes.md`.
       * **Action:** Review and refine.
       * **Save:** `Requirements/QualityAttributes/ExpertQualityAttributes.md`.
 
 5.  **QA Scenarios:**
-      * **Prompt:** `06-PromptScenarios.md` + `TemplateQuality[QualityName]Scenarios.md`.
+      * **Prompt:** `06-PromptScenarios.md` + Context: `TemplateQuality[QualityName]Scenarios.md`.
       * **Note:** You must run this for each relevant quality attribute (e.g., Availability, Performance, Security).
       * **Save:** `Requirements/Scenarios/LLMQuality[QualityName]Scenarios.md`.
       * **Action:** Ensure scenarios are concrete.
       * **Save:** `Requirements/Scenarios/ExpertQuality[QualityName]Scenarios.md`.
 
 6.  **Constraints:**
-      * **Prompt:** `07-PromptConstraints.md` + `TemplateConstraints.md`.
+      * **Prompt:** `07-PromptConstraints.md` + Context: `TemplateConstraints.md`.
       * **Save:** `Requirements/Constraints/LLMConstraints.md`.
       * **Action:** Review and refine.
       * **Save:** `Requirements/Constraints/ExpertConstraints.md`.
