@@ -45,6 +45,8 @@ You are designing a system based on **Chapter 15: Design Google Drive** of the p
 
 You will follow the ADD 3.0 lifecycle. You must execute the prompts in the order listed below.
 
+### Phase 0: Setup
+
 **General Instructions:**
 
   * **The Prompt:** Copy the text from the provided `XX-Prompt...` file.
@@ -81,11 +83,11 @@ You will follow the ADD 3.0 lifecycle. You must execute the prompts in the order
       * **Save:** `Requirements/QualityAttributes/ExpertQualityAttributes.md`.
 
 5.  **QA Scenarios:**
-      * **Prompt:** `06-PromptScenarios.md` + `TemplateQuality''quality''Scenarios.md`.
-      * **Note:** You must run this for each relevant quality (e.g., Availability, Performance, Security).
-      * **Save:** `Requirements/Scenarios/LLMQuality[Attribute]Scenarios.md`.
+      * **Prompt:** `06-PromptScenarios.md` + `TemplateQuality[QualityName]Scenarios.md`.
+      * **Note:** You must run this for each relevant quality attribute (e.g., Availability, Performance, Security).
+      * **Save:** `Requirements/Scenarios/LLMQuality[QualityName]Scenarios.md`.
       * **Action:** Ensure scenarios are concrete.
-      * **Save:** `Requirements/Scenarios/ExpertQuality[Attribute]Scenarios.md`.
+      * **Save:** `Requirements/Scenarios/ExpertQuality[QualityName]Scenarios.md`.
 
 6.  **Constraints:**
       * **Prompt:** `07-PromptConstraints.md` + `TemplateConstraints.md`.

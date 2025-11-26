@@ -1,5 +1,9 @@
 # Round Plan
 
+## Rational
+
+  - 
+
 ## Round 1: 
 
 **Goal**: .
