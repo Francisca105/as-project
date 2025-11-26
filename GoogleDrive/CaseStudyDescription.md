@@ -5,7 +5,7 @@ In this chapter, you are asked to design Google Drive .
 Let us take a moment to understand Google Drive before jumping into the design .
 Google Drive is a **file storage and synchronization service** that helps you store documents, photos, videos, and other files in the cloud .
 You can access your files from any computer, smartphone, and tablet .
-[cite_start]You can easily share those files with friends, family, and coworkers[cite: 1, 7].
+You can easily share those files with friends, family, and coworkers[1, 7].
 Figure 15-1 and 15-2 show what Google drive looks like on a browser and mobile application, respectively .
 
 <p align="center">
@@ -98,7 +98,7 @@ Two types of uploads are supported :
 * **Resumable upload**: Use this upload type when the file size is large and there is a high chance of network interruption .
 
 An example of resumable upload API is: `https://api.example.com/files/upload?uploadType=resumable` .
-[cite_start]A resumable upload is achieved by the following 3 steps[cite: 2, 144]:
+A resumable upload is achieved by the following 3 steps[2, 144]:
 * Send the initial request to retrieve the resumable URL .
 * Upload the data and monitor upload state .
 * If upload is disturbed, resume the upload .
@@ -130,7 +130,7 @@ Figure 15-5 shows an example of sharding based on `user_id` .
 
 Although sharding fixes the immediate capacity problem, you are still worried about potential data losses in case of storage server outage .
 Many leading companies use **Amazon S3** for storage .
-[cite_start]Amazon S3 is an object storage service that offers industry-leading scalability, data availability, security, and performance[cite: 3, 184].
+Amazon S3 is an object storage service that offers industry-leading scalability, data availability, security, and performance[3, 184].
 Amazon S3 supports **same-region and cross-region replication** .
 Redundant files are stored in multiple regions to guard against data loss and ensure availability .
 A **bucket** is like a folder in file systems .
@@ -200,7 +200,7 @@ In this section, we will take a close look at the following: block servers, meta
 ### Block servers
 
 Two optimizations are proposed to minimize the amount of network traffic being transmitted :
-* [cite_start]**Delta sync**: When a file is modified, only **modified blocks** are synced instead of the whole file[cite: 7, 8, 291].
+* **Delta sync**: When a file is modified, only **modified blocks** are synced instead of the whole file[7, 8, 291].
 * **Compression**: Applying compression on blocks can significantly reduce the data size .
 
 Block servers do the heavy lifting work for uploading files .
@@ -231,7 +231,7 @@ To achieve strong consistency, we must ensure the following :
 * Data in cache replicas and the master is consistent .
 * **Invalidate caches on database write** to ensure cache and database hold the same value .
 
-[cite_start]Relational databases are chosen because they natively support the **ACID** (Atomicity, Consistency, Isolation, Durability) properties[cite: 9, 347, 349].
+Relational databases are chosen because they natively support the **ACID** (Atomicity, Consistency, Isolation, Durability) properties[9, 347, 349].
 
 ### Metadata database
 
@@ -315,7 +315,7 @@ Three techniques are proposed to reduce storage costs :
 2.  **Adopt an intelligent data backup strategy** :
     * **Set a limit**: Set a limit for the number of versions to store; the oldest version is replaced when the limit is reached .
     * **Keep valuable versions only**: Limit the number of saved versions for frequently edited documents, giving more weight to recent versions .
-3.  [cite_start]**Moving infrequently used data to cold storage** : Cold data (not active for months or years) is moved to cheaper cold storage like Amazon S3 Glacier[cite: 11, 525, 526].
+3.  **Moving infrequently used data to cold storage** : Cold data (not active for months or years) is moved to cheaper cold storage like Amazon S3 Glacier[11, 525, 526].
 
 ### Failure Handling
 
