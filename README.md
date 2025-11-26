@@ -112,7 +112,7 @@ You will follow the ADD 3.0 lifecycle. You must execute the prompts in the order
       * **Save:** `Architecture/ExpertDesignPlan.md`.
 
 2.  **Architecture Skeleton:**
-      * **Prompt:** `10-PromptArchitecture.md` + All `Expert-` files + `TemplateArchitecture.md`.
+      * **Prompt:** `10-PromptArchitecture.md` + Context: All `Expert-` files + `TemplateArchitecture.md`.
       * **Save:** `Architecture/Design/LLMArchitecture-0.md`.
       * **Action:** Ensure the structure is correct.
       * **Save:** `Architecture/Design/ExpertArchitecture-0.md`.
