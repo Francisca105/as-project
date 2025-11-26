@@ -362,7 +362,7 @@ Another evolution is moving online/offline logic to a separate service, called a
 [7] Tridgell, A., & Mackerras, P. (1996). The rsync algorithm.<br>
 [8] Librsync. (n.d.). Retrieved April 18, 2015, from https://github.com/librsync/librsync<br>
 [9] ACID: https://en.wikipedia.org/wiki/ACID<br>
-[10] Dropbox security white paper: https://www.dropbox.com/static/business/resources/Security Whitepaper.pdf<br>
+[10] Dropbox security white paper: https://www.dropbox.com/static/business/resources/Security_Whitepaper.pdf<br>
 [11] Amazon S3 Glacier: https://aws.amazon.com/glacier/faqs/ 
 
 ---
