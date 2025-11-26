@@ -5,17 +5,16 @@
 **Instructions:** Before starting, please fill in the table below.
 
 1.  **Team:** Fill in your names and numbers.
-2.  **Tool:** Choose **one** of the allowed LLMs.
-3.  **Consent:** Read the **"Declaration of Consent"** at the bottom of this document. Type **"YES"** if you agree to participate in the research, or **"NO"** if you do not. Your choice has **no impact** on your grade.
+2.  **Consent:** Read the **"Declaration of Consent"** at the bottom of this document. Type **"YES"** if you agree to participate in the research, or **"NO"** if you do not. Your choice has **no impact** on your grade.
 
-| Field                      | Details                                                                                      |
-|:---------------------------|:---------------------------------------------------------------------------------------------|
-| **Student 1 Name**         | `[REPLACE WITH NAME]`                                                                        |
-| **Student 1 Number**       | `[REPLACE WITH NUMBER]`                                                                      |
-| **Student 2 Name**         | `[REPLACE WITH NAME]`                                                                        |
-| **Student 2 Number**       | `[REPLACE WITH NUMBER]`                                                                      |
-| **LLM**                    | `[GROUP_NUMBER MOD 4: ChatGPT 5.1 (0) / Claude 4.5 (1) / DeepSeek 3.2 (2) / Gemini 3.0 (3)]` |
-| **Consent for Data Usage** | `[YES / NO]`                                                                                 |
+| Field                      | Details                                                                                |
+|:---------------------------|:---------------------------------------------------------------------------------------|
+| **Student 1 Name**         | `[REPLACE WITH NAME]`                                                                  |
+| **Student 1 Number**       | `[REPLACE WITH NUMBER]`                                                                |
+| **Student 2 Name**         | `[REPLACE WITH NAME]`                                                                  |
+| **Student 2 Number**       | `[REPLACE WITH NUMBER]`                                                                |
+| **LLM**                    | Gemini 3.0                                                                             |
+| **Consent for Data Usage** | `[YES / NO]`                                                                           |
 
 -----
 
