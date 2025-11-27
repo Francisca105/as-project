@@ -9,11 +9,11 @@ You can easily share those files with friends, family, and coworkers.
 Figure 15-1 and 15-2 show what Google drive looks like on a browser and mobile application, respectively .
 
 <p align="center">
-  <img src="https://github.com/tecnico-softarch/template/blob/main/img/Figure%2015-1.png" alt="Figure 15-1: Google Drive browser interface"/>
+  <img src="../img/Figure%2015-1.png" alt="Figure 15-1: Google Drive browser interface"/>
 </p>
 
 <p align="center">
-  <img src="https://github.com/tecnico-softarch/template/blob/main/img/Figure%2015-2.png" alt="Figure 15-2: Google Drive mobile application interface"/>
+  <img src="../img/Figure%2015-2.png" alt="Figure 15-2: Google Drive mobile application interface"/>
 </p>
 
 ## Step 1 - Understand the problem and establish design scope
@@ -85,7 +85,7 @@ Each file or folder can be uniquely identified by joining the namespace and the 
 Figure 15-3 shows an example of how the `/drive` directory looks like on the left side and its expanded view on the right side .
 
 <p align="center">
-  <img src="https://github.com/tecnico-softarch/template/blob/main/img/Figure%2015-3.png" alt="Figure 15-3: Directory structure for /drive showing user namespaces"/>
+  <img src="../img/Figure%2015-3.png" alt="Figure 15-3: Directory structure for /drive showing user namespaces"/>
 </p>
 
 ### APIS
@@ -117,7 +117,7 @@ Secure Sockets Layer (SSL) protects data transfer between the client and backend
 As more files are uploaded, eventually you get the space full alert as shown in Figure 15-4 .
 
 <p align="center">
-  <img src="https://github.com/tecnico-softarch/template/blob/main/img/Figure%2015-4.png" alt="Figure 15-4: Hard drive icon showing storage nearly full"/>
+  <img src="../img/Figure%2015-4.png" alt="Figure 15-4: Hard drive icon showing storage nearly full"/>
 </p>
 
 Only **10 MB of storage space is left** !
@@ -125,7 +125,7 @@ The first solution comes to mind is to **shard the data**, so it is stored on mu
 Figure 15-5 shows an example of sharding based on `user_id` .
 
 <p align="center">
-  <img src="https://github.com/tecnico-softarch/template/blob/main/img/Figure%2015-5.png" alt="Figure 15-5: Diagram showing data sharding based on user_id % 4"/>
+  <img src="../img/Figure%2015-5.png" alt="Figure 15-5: Diagram showing data sharding based on user_id % 4"/>
 </p>
 
 Although sharding fixes the immediate capacity problem, you are still worried about potential data losses in case of storage server outage .
@@ -137,7 +137,7 @@ A **bucket** is like a folder in file systems .
 Figure 15-6 shows same-region and cross-region replication .
 
 <p align="center">
-  <img src="https://github.com/tecnico-softarch/template/blob/main/img/Figure%2015-6.png" alt="Figure 15-6: Diagram showing S3 same-region and cross-region replication"/>
+  <img src="../img/Figure%2015-6.png" alt="Figure 15-6: Diagram showing S3 same-region and cross-region replication"/>
 </p>
 
 Here are a few areas you find to improve the single server setup :
@@ -149,7 +149,7 @@ Here are a few areas you find to improve the single server setup :
 The updated design is shown in Figure 15-7 .
 
 <p align="center">
-  <img src="https://github.com/tecnico-softarch/template/blob/main/img/Figure%2015-7.png" alt="Figure 15-7: High-level system diagram with Load Balancer, API Servers, Metadata DB, and File Storage"/>
+  <img src="../img/Figure%2015-7.png" alt="Figure 15-7: High-level system diagram with Load Balancer, API Servers, Metadata DB, and File Storage"/>
 </p>
 
 ### Sync conflicts
@@ -160,13 +160,13 @@ The **strategy** is: **the first version that gets processed wins**, and the ver
 Figure 15-8 shows an example of a sync conflict .
 
 <p align="center">
-  <img src="https://github.com/tecnico-softarch/template/blob/main/img/Figure%2015-8.png" alt="Figure 15-8: Three-stage diagram showing User 1's update synced and User 2's update conflicting"/>
+  <img src="../img/Figure%2015-8.png" alt="Figure 15-8: Three-stage diagram showing User 1's update synced and User 2's update conflicting"/>
 </p>
 
 In Figure 15-8, user 1 and user 2 tries to update the same file at the same time, but user 1's file is processed by our system first. User 1's update operation goes through, but, user 2 gets a sync conflict. How can we resolve the conflict for user 2? Our system presents both copies of the same file: user 2's local copy and the latest version from the server (Figure 15-9). User 2 has the option to merge both files or override one version with the other.
 
 <p align="center">
-  <img src="https://github.com/tecnico-softarch/template/blob/main/img/Figure%2015-9.png" alt="Figure 15-9: Three-stage diagram showing User 1's update synced and User 2's update conflicting"/>
+  <img src="../img/Figure%2015-9.png" alt="Figure 15-9: Three-stage diagram showing User 1's update synced and User 2's update conflicting"/>
 </p>
 
 While multiple users are editing the same document at the same, it is challenging to keep the document synchronized. Interested readers should refer to the reference material.
@@ -176,7 +176,7 @@ While multiple users are editing the same document at the same, it is challengin
 Figure 15-10 illustrates the proposed high-level design .
 
 <p align="center">
-  <img src="https://github.com/tecnico-softarch/template/blob/main/img/Figure%2015-10.png" alt="Figure 15-10: Detailed high-level system design diagram"/>
+  <img src="../img/Figure%2015-10.png" alt="Figure 15-10: Detailed high-level system design diagram"/>
 </p>
 
 **Components**
@@ -213,13 +213,13 @@ Figure 15-11 shows how a block server works when a new file is added :
 * Blocks are uploaded to the cloud storage .
 
 <p align="center">
-  <img src="https://github.com/tecnico-softarch/template/blob/main/img/Figure%2015-11.png" alt="Figure 15-11: Flowchart showing file split, compress, encrypt, and upload"/>
+  <img src="../img/Figure%2015-11.png" alt="Figure 15-11: Flowchart showing file split, compress, encrypt, and upload"/>
 </p>
 
 Figure 15-12 illustrates **delta sync**, meaning only modified blocks (like "block 2" and "block 5") are transferred to cloud storage .
 
 <p align="center">
-  <img src="https://github.com/tecnico-softarch/template/blob/main/img/Figure%2015-12.png" alt="Figure 15-12: Diagram showing delta sync where only changed blocks are uploaded"/>
+  <img src="../img/Figure%2015-12.png" alt="Figure 15-12: Diagram showing delta sync where only changed blocks are uploaded"/>
 </p>
 
 Block servers allow us to save network traffic by providing delta sync and compression .
@@ -238,7 +238,7 @@ Relational databases are chosen because they natively support the **ACID** (Atom
 Figure 15-13 shows the simplified database schema design .
 
 <p align="center">
-  <img src="https://github.com/tecnico-softarch/template/blob/main/img/Figure%2015-13.png" alt="Figure 15-13: Database schema design showing tables: user, device, workspace, file, file_version, and block"/>
+  <img src="../img/Figure%2015-13.png" alt="Figure 15-13: Database schema design showing tables: user, device, workspace, file, file_version, and block"/>
 </p>
 
 * **User**: Contains basic information about the user .
@@ -254,7 +254,7 @@ The sequence diagram for the upload flow is shown in Figure 15-14 .
 Two requests are sent in parallel: **add file metadata** and **upload the file to cloud storage** . Both requests originate from Client 1 .
 
 <p align="center">
-  <img src="https://github.com/tecnico-softarch/template/blob/main/img/Figure%2015-14.png" alt="Figure 15-14: Sequence diagram for file upload flow"/>
+  <img src="../img/Figure%2015-14.png" alt="Figure 15-14: Sequence diagram for file upload flow"/>
 </p>
 
 **Add file metadata** :
@@ -282,7 +282,7 @@ Once a client knows a file is changed, it first requests **metadata** via API se
 Figure 15-15 shows the detailed flow .
 
 <p align="center">
-  <img src="https://github.com/tecnico-softarch/template/blob/main/img/Figure%2015-15.png" alt="Figure 15-15: Sequence diagram for file download flow"/>
+  <img src="../img/Figure%2015-15.png" alt="Figure 15-15: Sequence diagram for file download flow"/>
 </p>
 
 1.  Notification service informs Client 2 that a file is changed somewhere else .
