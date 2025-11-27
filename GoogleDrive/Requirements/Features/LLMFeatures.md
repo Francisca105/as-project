@@ -2,110 +2,111 @@
 
 ## FR-1: Upload Files
 
-**Description**: Permitir que usuários façam upload de arquivos de qualquer tipo e até 10 GB, via upload simples ou upload retomável.
+**Description**: Allow users to upload files of any type up to 10 GB using simple or resumable upload.
 
 **Sub-requirements**:
 
-* Upload simples para arquivos pequenos.
-* Upload retomável para arquivos grandes ou com risco de interrupção.
-* Divisão do arquivo em blocos, compressão e encriptação.
-* Envio de blocos para armazenamento em nuvem.
+* Simple upload for small files.
+* Resumable upload for large or interrupted transfers.
+* Split files into blocks, compress, and encrypt them.
+* Upload blocks to cloud storage.
 
 **Acceptance Criteria**:
 
-* Usuário consegue enviar arquivos de até 10 GB.
-* Upload retomável funciona após interrupção de rede.
-* Arquivo armazenado de forma íntegra na nuvem.
-* Metadados do arquivo são registrados corretamente.
+* User can upload files up to 10 GB.
+* Upload resumes successfully after network interruption.
+* File integrity is validated after upload.
+* File metadata is stored correctly in the metadata database.
 
 ---
 
 ## FR-2: Download Files
 
-**Description**: Permitir que usuários baixem arquivos previamente armazenados.
+**Description**: Allow users to download files stored in the cloud.
 
 **Sub-requirements**:
 
-* Download de blocos a partir do storage.
-* Reconstrução do arquivo com base nos blocos.
-* Verificação de integridade.
+* Retrieve metadata for requested files.
+* Download file blocks from storage.
+* Reconstruct files from their blocks.
+* Validate file integrity.
 
 **Acceptance Criteria**:
 
-* Usuário consegue baixar qualquer arquivo previamente enviado.
-* O arquivo baixado é reconstruído corretamente.
-* O tempo de resposta é adequado a arquivos grandes.
+* User can download any previously uploaded file.
+* File reconstruction from blocks is correct.
+* Download performance is appropriate for large files.
 
 ---
 
-## FR-3: File Synchronization Across Devices
+## FR-3: Synchronize Files Across Devices
 
-**Description**: Sincronizar automaticamente arquivos entre múltiplos dispositivos do mesmo usuário.
+**Description**: Automatically synchronize updated files across all user devices.
 
 **Sub-requirements**:
 
-* Detecção de alterações em arquivos.
-* Sincronização automática de blocos alterados (delta sync).
-* Resolver conflitos de versão entre dispositivos.
+* Detect file updates in real time.
+* Apply delta sync to transfer only modified blocks.
+* Detect and handle sync conflicts.
 
 **Acceptance Criteria**:
 
-* Alterações realizadas em um dispositivo aparecem nos demais.
-* Apenas blocos modificados são sincronizados.
-* Conflitos produzem duas versões conforme política do sistema.
+* Changes made on one device appear on others.
+* Only modified blocks are synced.
+* Conflicting edits create separate versions for resolution.
 
 ---
 
 ## FR-4: File Versioning
 
-**Description**: Manter histórico de versões de arquivos para permitir revisões e recuperação.
+**Description**: Maintain revision history of files to support restoration and auditing.
 
 **Sub-requirements**:
 
-* Persistir múltiplas versões de um arquivo.
-* Consultar versões anteriores.
-* Reconstruir versão específica com blocos corretos.
+* Store multiple immutable file versions.
+* Retrieve and inspect previous versions.
+* Restore a selected version on demand.
 
 **Acceptance Criteria**:
 
-* Usuário consegue ver todas as versões disponíveis.
-* Usuário consegue restaurar versões anteriores.
-* Versões seguem política de retenção definida.
+* User can see the full version history.
+* User can restore previous versions.
+* Version retention policy is correctly enforced.
 
 ---
 
 ## FR-5: File Sharing
 
-**Description**: Permitir que usuários compartilhem arquivos com terceiros com diferentes permissões.
+**Description**: Allow users to share files with others with specified permissions.
 
 **Sub-requirements**:
 
-* Definir permissões de acesso (leitura, edição).
-* Gerar notificações de compartilhamento.
-* Atualizar metadados de compartilhamento.
+* Set and update permissions (read/edit).
+* Generate secure sharing metadata.
+* Notify recipients when a file is shared.
 
 **Acceptance Criteria**:
 
-* Usuários conseguem compartilhar arquivos com outros usuários.
-* Permissões são aplicadas corretamente.
-* Usuário destinatário recebe notificação e tem acesso imediato.
+* User can share a file with other users.
+* Permissions are correctly applied and enforced.
+* Recipients receive appropriate notifications.
 
 ---
 
 ## FR-6: Notifications
 
-**Description**: Enviar notificações para usuários sobre alterações, uploads, deleções e compartilhamentos.
+**Description**: Notify users when files are uploaded, updated, deleted, or shared.
 
 **Sub-requirements**:
 
-* Publicar eventos de alteração.
-* Notificar clientes via long polling.
-* Armazenar notificações para clientes offline.
+* Trigger events when files change.
+* Deliver notifications using long polling.
+* Queue notifications for offline clients.
 
 **Acceptance Criteria**:
 
-* Usuários recebem notificações quando arquivos são modificados.
-* Clientes offline recebem atualizações ao reconectar.
-* Sistema garante entrega única por evento.
+* Users receive notifications for file changes.
+* Offline users receive updates when they reconnect.
+* Each file event results in a single, reliable notification.
 
 ---
