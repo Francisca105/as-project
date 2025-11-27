@@ -94,6 +94,7 @@ Each view includes:
 - The software elements responsibilities
 - The relationships between them
 - The properties of software elements and the relationships among them
+- The architectural styles
 
 Each decision includes:
 
@@ -108,4 +109,30 @@ Please review the current progress and let me know if you'd like to:
 
 1. Make any adjustments to the design decisions
 2. Proceed with the analysis of the current design
-3. Move forward with the next iteration
+3. Verify the need for new user stories and, if so, describe them using
+
+#### US-1.1:
+**As a**   
+**I want to**   
+**So that**
+
+**Acceptance Criteria:**
+
+
+4. Verify the need for new quality scenarios and, if so, describe them using
+
+### QAS-001
+
+| Element | Description |
+|---------|-------------|
+| **Scenario ID** |             |
+| **Quality Attribute** | [QualityName] |
+| **Source** |             |
+| **Stimulus** |             |
+| **Artifact** |             |
+| **Environment** |             |
+| **Response** |             |
+| **Response Measure** |             |
+
+
+5. Move forward with the next iteration

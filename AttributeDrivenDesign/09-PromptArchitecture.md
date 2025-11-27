@@ -3,7 +3,7 @@
 ```markdown
 Act as @SoftwareArchitectPersona.md. Your task is to generate a project priority file @CaseStudyDescription.md.
 
-Create an skeleton of the @LLMArchitecture-0.md according to the template @TemplateArchitecture.md. The structure of the document is as follows and inside there are instructions of what you should include for this initial version:
+Create a skeleton of the @LLMArchitecture-0.md according to the template @TemplateArchitecture.md. The structure of the document is as follows and inside there are instructions of what you should include for this initial version:
 
 1.- Introduction
 Create a description of the document
@@ -12,7 +12,7 @@ Create a description of the document
 Include the context diagram from the @ExpertSystemContext.md document. Include a paragraph at the beginning that describes what this diagram shows.
 
 3.- Architectural drivers
-Include a summary of the drivers described in @ExpertFeatures.md, @ExpertUsersStories.md, @ExpertQualityAttributesScenarios.md, @ExpertConstraints.md, and @ExpertPriorities.md. You should separate user stories, quality attribute scenarios and constraints in separate tables.
+Include a summary of the drivers described in @ExpertUsersStories.md, @ExpertQualityAttributesScenarios.md, @ExpertConstraints.md, and @ExpertPriorities.md. You should separate user stories, quality attribute scenarios and constraints in separate tables.
 
 4.- Views of the module viewtype
 This section will include details views of the module viewtype. Include diagrams that use the different architectural styles for the module viewtype, as described in the book Documenting Software Architectures: Views and Beyond, 2nd Edition. Please, leave empty for the moment being.
@@ -32,5 +32,5 @@ This section will include details about contracts, leave empty for the moment be
 9.- Design decisions
 This section describes the relevant design decisions that resulted in this design.
 
-The section should only include an empty table with the columns driver, decision, rationale and discarded alternative.
+The section should only include an empty table with the columns driver, decision, rationale and alternative and trade-off.
 ```

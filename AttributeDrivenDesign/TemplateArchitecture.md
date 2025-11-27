@@ -7,8 +7,7 @@
 3. [Architectural Drivers](#3-architectural-drivers)
    - [User Story Priorities](#user-story-priorities)
    - [Quality Attribute Scenario Priorities](#quality-attribute-scenario-priorities)
-   - [Architectural Constraints](#architectural-constraints)
-   - [Architectural Priorities](#architectural-priorities)
+   - [Architectural Constraints](#architectural-constraints-priorities)
 4. [Views of the module viewtype](#4-views-of-the-module-viewtype)
    - [Decomposition View](#decomposition-view)
    - [Other Module Views](#other-module-views)
@@ -68,19 +67,12 @@ graph TD
 |  |  |  |  |
 |  |  |  |  |
 
-### Architectural Constraints
+### Architectural Constraints Priorities
 
 | ID | Constraint | Priority |
 |----|------------|----------|
 |  |            |  |
 |  |            |  |
-
-### Architectural Priorities
-
-| ID | Driver | Priority |
-|----|--------|----------|
-|  |        |  |
-|  |        |  |
 
 ## 4. Views of the module viewtype
 
