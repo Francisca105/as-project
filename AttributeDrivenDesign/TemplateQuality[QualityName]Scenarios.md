@@ -2,7 +2,8 @@
 
 ## [QualityName] Scenarios
 
-### QAS-001: 
+### QAS-001
+
 | Element | Description |
 |---------|-------------|
 | **Scenario ID** |             |
