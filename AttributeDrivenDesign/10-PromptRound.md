@@ -3,12 +3,13 @@
 ```markdown
 Act as @SoftwareArchitectPersona.md. Your task is to generate a project priority file @CaseStudyDescription.md.
 
-Let's proceed with the design using ADD as described in @AttributeDrivenDesign.md. 
+Let's proceed with the design using ADD as described in @AttributeDrivenDesign.md and according to ExpertDesignPlan-pN.md, where N is the number of the plan.
+Consider the most recent requirements @ExpertUsersStories[pX-rY].md, @ExpertSystemContext[pX-rY].md, @ExpertQualityAttributesScenarios.md[pX-rY], @ExpertConstraints[pX-rY], where X and Y are, respectively, the most recent plan and the most recent round the requirement was changed. In it case [pX-rY] is omitted means that they were not change since the first definition.
 
-Consider the @ExpertUsersStories.md, @ExpertSystemContext.md, @ExpertQualityAttributesScenarios.md, @ExpertConstraints, and the @ExpertDesignPlan.md. Given the current state of the architecture design in @ExpertArchitecture-N.md, proceed to execute the next round.
+Given the current state of the architecture design in @ExpertArchitecture-pN-r(M-1).md, proceed to execute the next round, where M-1 is the number of the round in design plan N.
 
-Create a document for the round named LLMRound-(N+1).md according to the template @TemplateRound.md. 
-Create a document for the result of the round @LLMArchitecture-(N+1).md that results the application of the round to @ExpertArchitecture-N.md.
+Create a document for the round named @LLMRound-pN-rM.md according to the template @TemplateRound.md. 
+Create a document for the result of the round @LLMArchitecture-pN-rM.md that results the application of the round to @ExpertArchitecture-pN-r(M-1).md.
 
 We will go step by step in the ADD process. At the end of each step you will pause and wait for me to review and confirm we can continue.
 ```

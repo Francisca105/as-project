@@ -91,46 +91,66 @@ You will follow the ADD 3.0 lifecycle. You must execute the prompts in the order
       * **Action:** Review and refine.
       * **Save:** `Requirements/Constraints/ExpertConstraints.md`.
 
-7.  **Prioritization:**
+### Phase 2: Planning & Setup
+
+*Goal: Define the roadmap and initial structure.*
+
+1.  **Prioritization:**
       * **Prompt:** `07-PromptPriorities.md` + Context: All `Expert-` files + `TemplatePriorities.md`.
       * **Save:** `Requirements/LLMPriorities.md`.
       * **Action:** Adjust priorities based on business goals.
       * **Save:** `Requirements/ExpertPriorities.md`.
 
-### Phase 2: Planning & Setup
-
-*Goal: Define the roadmap and initial structure.*
-
-1.  **Design Plan (Roadmap):**
+2.  **Design Plan (Roadmap):**
       * **Prompt:** `08-PromptDesignPlan.md` + Context: All `Expert-` requirements + `TemplateDesignPlan.md`.
-      * **Save:** `Architecture/LLMDesignPlan.md`.
+      * **Save:** `Architecture/LLMDesignPlan-p1.md`.
       * **Action:** Review and refine the roadmap (Round goals).
-      * **Save:** `Architecture/ExpertDesignPlan.md`.
+      * **Save:** `Architecture/ExpertDesignPlan-p1.md`.
 
-2.  **Architecture Skeleton:**
+3.  **Architecture Skeleton:**
       * **Prompt:** `09-PromptArchitecture.md` + Context: All `Expert-` files + `TemplateArchitecture.md`.
-      * **Save:** `Architecture/Design/LLMArchitecture-0.md`.
+      * **Save:** `Architecture/Design/LLMArchitecture-p1-r0.md`.
       * **Action:** Ensure the structure is correct.
-      * **Save:** `Architecture/Design/ExpertArchitecture-0.md`.
+      * **Save:** `Architecture/Design/ExpertArchitecture-p1-r0.md`.
 
 ### Phase 3: Execution (The Design Rounds)
 
-*Goal: Run the ADD Loop for the number N of Rounds defined in the Design Plan.*
+*Goal: Run the ADD Loop for the number M of Rounds defined in the Design Plan N.*
 
 **For Round N (1 to N):**
 
 1.  **Prompt:** `10-PromptRound.md`.
-2.  **Context:** Provide `Expert-` requirements, `ExpertDesignPlan.md`, and the current `ExpertArchitecture-(N-1).md`.
+2.  **Context:** Provide `Expert-` requirements, `ExpertDesignPlan-pN.md`, and the current `ExpertArchitecture-pN-r(M-1).md`.
 3.  **Templates:** Provide `TemplateRound.md` and `TemplateArchitecture.md`.
 4.  **Output Handling:**
-      * **Log:** Save the LLM reasoning (ADD Steps 1-7) as `Architecture/Rounds/LLMRound-N.md`.
-      * **Design:** Save the updated doc as `Architecture/Design/LLMArchitecture-N.md`.
+      * **Log:** Save the LLM reasoning (ADD Steps 1-7) as `Architecture/Rounds/LLMRound-pN-rM.md`.
+      * **Design:** Save the updated doc as `Architecture/Design/LLMArchitecture-pN-rM.md`.
 5.  **Refinement (Crucial Step):**
       * Review the design decisions. Correct any technical flaws (e.g., incorrect sync logic, missing encryption).
-      * Save the refined log as `Architecture/Rounds/ExpertRound-N.md`.
-      * Save the refined design as `Architecture/Design/ExpertArchitecture-N.md`.
-      * Add the new user stories to `Requirements/UserStories/ExpertUserStories.md`.
-      * Add the new attribute scenarios to `Requirements/Scenarios/ExpertQualityAttributesScenarios.md`.
+      * Save the refined log as `Architecture/Rounds/ExpertRound-pN-rM.md`.
+      * Save the refined design as `Architecture/Design/ExpertArchitecture-pN-rM.md`.
+      * Save new user stories to `Requirements/UserStories/ExpertUserStories-pN-rM.md` including in it the previous most recent set of user stories.
+      * Save new attribute scenarios to `Requirements/Scenarios/ExpertQualityAttributesScenarios-pN-rM.md` including in it the previous most recent set of attribute scenarios.
+
+**At the End of a Round:**
+If new requirements were identified at the end of the Round M of Design Plan N
+1. **Prioritization:**
+   * **Prompt:** `11-PromptRecalculatePriorities.md` + Context: All most recent `Expert-` requirements and priorities + `ExpertArchitecture-pN-rM.md` + `TemplatePriorities.md`.
+   * **Save:** `Requirements/LLMPriorities-pN-rM.md`.
+   * **Action:** Adjust priorities based on business goals.
+   * **Save:** `Requirements/ExpertPriorities-pN-rM.md`.
+2. **Replan:**
+   * **Prompt:** `12-PromptDesignReplan.md` + Context: All most recent `Expert-` requirements and priorities + `ExpertDesignPlan-pN.md` + `ExpertArchitecture-pN-rM.md`.
+   * **Save:** `Architecture/LLMDesignPlan-p(N+1).md`.
+   * **Action:** Review and refine the roadmap (Round goals).
+   * **Save:** `Architecture/ExpertDesignPlan-p(N+1).md`.
+
+If it is necessary to backtrack at the end of the Round M of Design Plan N to a Round P
+1. **Backtrack:**
+   * **Prompt:** `12-PromptDesignReplan.md` + Context: All most recent `Expert-` requirements and priorities + `ExpertDesignPlan-pN.md` + `ExpertArchitecture-pN-rP.md`.
+   * **Save:** `Architecture/LLMDesignPlan-p(N+1).md`.
+   * **Action:** Review and refine the roadmap (Round goals).
+   * **Save:** `Architecture/ExpertDesignPlan-p(N+1).md`.
 
 -----
 
@@ -143,32 +163,25 @@ AttributeDrivenDesign/
 └── GoogleDrive/
     ├── README.md (Must include Student Identification Table)
     ├── Architecture/
-    │   ├── ExpertDesignPlan.md
-    │   ├── LLMDesignPlan.md
+    │   ├── ExpertDesignPlan[...].md
+    │   ├── LLMDesignPlan[...].md
     │   ├── Design/
-    │   │   ├── ExpertArchitecture-0.md
-    │   │   ├── ... (Expert versions)
-    │   │   ├── ExpertArchitecture-n.md (Final)
-    │   │   ├── LLMArchitecture-0.md
-    │   │   ├── ... (LLM versions)
-    │   │   └── LLMArchitecture-n.md
+    │   │   ├── ExpertArchitecture[...].md
+    │   │   └── LLMArchitecture[...]].md
     │   └── Rounds/
-    │       ├── ExpertRound-1.md
-    │       ├── ... (Expert versions)
-    │       ├── ExpertRound-n.md
-    │       ├── LLMRound-1.md
-    │       ├── ... (LLM versions)
-    │       └── LLMRound-n.md
+    │       ├── ExpertRound[...].md
+    │       └── LLMRound[...].md
     └── Requirements/
-        ├── ExpertPriorities.md
-        ├── LLMPriorities.md
+        ├── ExpertPriorities[...].md
+        ├── LLMPriorities[...].md
         ├── Constraints/
-        │   ├── ExpertConstraints.md
-        │   └── LLMConstraints.md
+        │   ├── ExpertConstraints[...].md
+        │   └── LLMConstraints[...].md
         ├── QualityAttributes/
         │   ├── ExpertQualityAttributes.md
         │   └── LLMQualityAttributes.md
         ├── Scenarios/
+        │   ├── ExpertQualityAttributesScenarios[...].md
         │   ├── ExpertQualityAvailabilityScenarios.md
         │   ├── LLMQualityAvailabilityScenarios.md
         │   └── ... (Other attributes)
@@ -176,8 +189,8 @@ AttributeDrivenDesign/
         │   ├── ExpertSystemContext.md
         │   └── LLMSystemContext.md
         ├── UserStories/
-        │   ├── ExpertUserStories.md
-        │   └── LLMUserStories.md
+        │   ├── ExpertUserStories[...].md
+        │   └── LLMUserStories[...].md
         └── CaseStudyDescription.md (Provided file)
 ````
 
