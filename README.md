@@ -57,45 +57,42 @@ You will follow the ADD 3.0 lifecycle. You must execute the prompts in the order
 
 *Goal: Establish the "Backlog" of requirements. Save specific files into the `Requirements/` subdirectories.*
 
-1.  **Features:**
-      * **Prompt:** `02-PromptFeatures.md` + Context: `TemplateFeatures.md`.
-      * **Save:** `Requirements/Features/LLMFeatures.md`.
-      * **Action:** Review and refine based on case study.
-      * **Save:** `Requirements/Features/ExpertFeatures.md`.
-
-2.  **User Stories:**
-      * **Prompt:** `03-PromptUsersStories.md` + Context: `ExpertFeatures.md` + `TemplateUserStories.md`.
+1.  **User Stories:**
+      * **Prompt:** `02-PromptUsersStories.md` + Context: `TemplateUserStories.md`.
       * **Save:** `Requirements/UserStories/LLMUserStories.md`.
       * **Action:** Review and refine.
       * **Save:** `Requirements/UserStories/ExpertUserStories.md`.
 
-3.  **System Context:**
-      * **Prompt:** `04-PromptSystemContext.md` + Context: `ExpertUserStories.md` + `TemplateSystemContext.md`.
+2.  **System Context:**
+      * **Prompt:** `03-PromptSystemContext.md` + Context: `ExpertUserStories.md` + `TemplateSystemContext.md`.
       * **Save:** `Requirements/SystemContext/LLMSystemContext.md`.
       * **Action:** Validate the actors and diagram.
       * **Save:** `Requirements/SystemContext/ExpertSystemContext.md`.
 
-4.  **Quality Attributes (QAs):**
-      * **Prompt:** `05-PromptQualityAttributes.md` + Context:  `ExpertUserStories.md` + `ExpertSystemContext.md` + `TemplateQualityAttributes.md`.
+3.  **Quality Attributes (QAs):**
+      * **Prompt:** `04-PromptQualityAttributes.md` + Context:  `ExpertUserStories.md` + `ExpertSystemContext.md` + `TemplateQualityAttributes.md`.
       * **Save:** `Requirements/QualityAttributes/LLMQualityAttributes.md`.
       * **Action:** Review and refine.
       * **Save:** `Requirements/QualityAttributes/ExpertQualityAttributes.md`.
 
-5.  **QA Scenarios:**
-      * **Prompt:** `06-PromptScenarios.md` + Context: `TemplateQuality[QualityName]Scenarios.md` +  `ExpertQualityAttributes.md` + `ExpertUserStories.md` + `ExpertSystemContext.md`.
+4.  **QA Scenarios:**
+      * **Prompt:** `05-PromptScenarios.md` + Context: `TemplateQuality[QualityName]Scenarios.md` +  `ExpertQualityAttributes.md` + `ExpertUserStories.md` + `ExpertSystemContext.md`.
       * **Note:** You must run this for each relevant quality attribute (e.g., Availability, Performance, Security).
       * **Save:** `Requirements/Scenarios/LLMQuality[QualityName]Scenarios.md`.
       * **Action:** Ensure scenarios are concrete.
       * **Save:** `Requirements/Scenarios/ExpertQuality[QualityName]Scenarios.md`.
 
+5.  **Integrate Scenarios**
+      * Integrate all the expert scenarios of the previous step in `Requirements/Scenarios/ExpertQualityAttributesScenarios.md`.
+
 6.  **Constraints:**
-      * **Prompt:** `07-PromptConstraints.md` + Context: `TemplateConstraints.md`.
+      * **Prompt:** `06-PromptConstraints.md` + Context: `TemplateConstraints.md`.
       * **Save:** `Requirements/Constraints/LLMConstraints.md`.
       * **Action:** Review and refine.
       * **Save:** `Requirements/Constraints/ExpertConstraints.md`.
 
 7.  **Prioritization:**
-      * **Prompt:** `08-PromptPriorities.md` + Context: All `Expert-` files + `TemplatePriorities.md`.
+      * **Prompt:** `07-PromptPriorities.md` + Context: All `Expert-` files + `TemplatePriorities.md`.
       * **Save:** `Requirements/LLMPriorities.md`.
       * **Action:** Adjust priorities based on business goals.
       * **Save:** `Requirements/ExpertPriorities.md`.
@@ -105,13 +102,13 @@ You will follow the ADD 3.0 lifecycle. You must execute the prompts in the order
 *Goal: Define the roadmap and initial structure.*
 
 1.  **Design Plan (Roadmap):**
-      * **Prompt:** `09-PromptDesignPlan.md` + Context: All `Expert-` requirements + `TemplateDesignPlan.md`.
+      * **Prompt:** `08-PromptDesignPlan.md` + Context: All `Expert-` requirements + `TemplateDesignPlan.md`.
       * **Save:** `Architecture/LLMDesignPlan.md`.
       * **Action:** Review and refine the roadmap (Round goals).
       * **Save:** `Architecture/ExpertDesignPlan.md`.
 
 2.  **Architecture Skeleton:**
-      * **Prompt:** `10-PromptArchitecture.md` + Context: All `Expert-` files + `TemplateArchitecture.md`.
+      * **Prompt:** `09-PromptArchitecture.md` + Context: All `Expert-` files + `TemplateArchitecture.md`.
       * **Save:** `Architecture/Design/LLMArchitecture-0.md`.
       * **Action:** Ensure the structure is correct.
       * **Save:** `Architecture/Design/ExpertArchitecture-0.md`.
@@ -122,7 +119,7 @@ You will follow the ADD 3.0 lifecycle. You must execute the prompts in the order
 
 **For Round N (1 to N):**
 
-1.  **Prompt:** `11-PromptRound.md`.
+1.  **Prompt:** `10-PromptRound.md`.
 2.  **Context:** Provide `Expert-` requirements, `ExpertDesignPlan.md`, and the current `ExpertArchitecture-(N-1).md`.
 3.  **Templates:** Provide `TemplateRound.md` and `TemplateArchitecture.md`.
 4.  **Output Handling:**
@@ -132,6 +129,8 @@ You will follow the ADD 3.0 lifecycle. You must execute the prompts in the order
       * Review the design decisions. Correct any technical flaws (e.g., incorrect sync logic, missing encryption).
       * Save the refined log as `Architecture/Rounds/ExpertRound-N.md`.
       * Save the refined design as `Architecture/Design/ExpertArchitecture-N.md`.
+      * Add the new user stories to `Requirements/UserStories/ExpertUserStories.md`.
+      * Add the new attribute scenarios to `Requirements/Scenarios/ExpertQualityAttributesScenarios.md`.
 
 -----
 
@@ -161,28 +160,25 @@ AttributeDrivenDesign/
     │       ├── ... (LLM versions)
     │       └── LLMRound-n.md
     └── Requirements/
-    │   ├── ExpertPriorities.md
-    │   ├── LLMPriorities.md
-    │   ├── Constraints/
-    │   │   ├── ExpertConstraints.md
-    │   │   └── LLMConstraints.md
-    │   ├── Features/
-    │   │   ├── ExpertFeatures.md
-    │   │   └── LLMFeatures.md
-    │   ├── QualityAttributes/
-    │   │   ├── ExpertQualityAttributes.md
-    │   │   └── LLMQualityAttributes.md
-    │   ├── Scenarios/
-    │   │   ├── ExpertQualityAvailabilityScenarios.md
-    │   │   ├── LLMQualityAvailabilityScenarios.md
-    │   │   └── ... (Other attributes)
-    │   ├── SystemContext/
-    │   │   ├── ExpertSystemContext.md
-    │   │   └── LLMSystemContext.md
-    │   ├── UserStories/
-    │   │   ├── ExpertUserStories.md
-    │   │   └── LLMUserStories.md
-    │   └── CaseStudyDescription.md (Provided file)
+        ├── ExpertPriorities.md
+        ├── LLMPriorities.md
+        ├── Constraints/
+        │   ├── ExpertConstraints.md
+        │   └── LLMConstraints.md
+        ├── QualityAttributes/
+        │   ├── ExpertQualityAttributes.md
+        │   └── LLMQualityAttributes.md
+        ├── Scenarios/
+        │   ├── ExpertQualityAvailabilityScenarios.md
+        │   ├── LLMQualityAvailabilityScenarios.md
+        │   └── ... (Other attributes)
+        ├── SystemContext/
+        │   ├── ExpertSystemContext.md
+        │   └── LLMSystemContext.md
+        ├── UserStories/
+        │   ├── ExpertUserStories.md
+        │   └── LLMUserStories.md
+        └── CaseStudyDescription.md (Provided file)
 ````
 
 -----

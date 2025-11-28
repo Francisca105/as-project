@@ -19,7 +19,7 @@ We begin by providing an overview of ADD and its steps. This overview is followe
 Architectural design for software systems is no different than design in general: It involves making decisions, and working with the available materials and skills, to satisfy requirements and constraints. In architectural design, we turn decisions about architectural drivers into structures, as shown in Figure **20.1**. Architectural drivers comprise architecturally significant requirements (**ASRs**—the topic of **Chapter 19**), but also include functionality, constraints, architectural concerns, and design purpose. The resulting structures are then used to guide the project in the many ways we laid out in **Chapter 2**: They guide analysis and construction. They serve as the foundation for educating a new project member. They guide cost and schedule estimations, team formation, risk analysis and mitigation, and, of course, implementation.
 
 <p align="center">
-  <img src="https://github.com/tecnico-softarch/template/blob/main/img/Figure%2020.1.png" alt="Figura 20.1 Overview of the architecture design activity"/>
+  <img src="../img/Figure%2020.1.png" alt="Figura 20.1 Overview of the architecture design activity"/>
 </p>
 
 **Figura 20.1** Overview of the architecture design activity
@@ -27,7 +27,7 @@ Architectural design for software systems is no different than design in general
 Prior to starting architecture design, it is important to determine the **scope of the system**—what is inside and what is outside of the system you are creating, and which external entities the system will interact with. This context can be represented using a **system context diagram**, like that shown in **Figure 20.2**. Context diagrams are discussed in more detail in **Chapter 22**.
 
 <p align="center">
-  <img src="https://github.com/tecnico-softarch/template/blob/main/img/Figure%2020.2.png" alt="Figura 20.2 Example of a system context diagram"/>
+  <img src="../img/Figure%2020.2.png" alt="Figura 20.2 Example of a system context diagram"/>
 </p>
 
 **Figura 20.2** Example of a system context diagram
@@ -37,7 +37,7 @@ In **ADD**, architecture design is performed in **rounds**, each of which may co
 Within each iteration, a series of design steps is performed. **ADD** provides detailed guidance on the steps that need to be performed inside each iteration. **Figure 20.3** shows the steps and artifacts associated with **ADD**. In the figure, steps 1-7 constitute a round. Within a round, steps 2-7 constitute one or more iterations within a round. In the following subsections, we provide an overview of each of these steps.
 
 <p align="center">
-  <img src="https://github.com/tecnico-softarch/template/blob/main/img/Figure%2020.3.png" alt="Figura 20.2 Example of a system context diagram"/>
+  <img src="../img/Figure%2020.3.png" alt="Figura 20.2 Example of a system context diagram"/>
 </p>
 
 **Figura 20.3** Steps and artifacts of ADD
@@ -236,7 +236,7 @@ You should develop a discipline of writing down the responsibilities that you al
 Creating this preliminary documentation as you design the architecture requires some discipline. The benefits are worth the effort, though, as you will be able to later produce the more detailed architecture documentation relatively easily and quickly. For simple way to document responsibilities, if you are using a modeling tool, you can add them in the property section of the element itself and paste it in a document, along with a table that summarizes the responsibilities of every element you have defined. If you prefer to use a tool like that shown in Figure 20.4), If you use a design tool, you can select an element to create and use its properties window to specify the element's use; you will include these sketches in a whiteboard, attached to the document its responsibilities, and then generate the documentation automatically.
 
 <p align="center">
-  <img src="https://github.com/tecnico-softarch/template/blob/main/img/Figure%2020.4.png" alt="Figura 20.4 Example elementary documentation"/>
+  <img src="../img/Figure%2020.4.png" alt="Figura 20.4 Example elementary documentation"/>
 </p>
 
 **Figura 20.4** Example elementary documentation
@@ -246,7 +246,7 @@ The diagram is complemented by a table that describes the element's responsibili
 **Table 20.1** Elements and Responsibilities
 
 <p align="center">
-  <img src="https://github.com/tecnico-softarch/template/blob/main/img/Table%2020.1.png" alt="Table 20.1 Elements and Responsibilities"/>
+  <img src="../img/Table%2020.1.png" alt="Table 20.1 Elements and Responsibilities"/>
 </p>
 
 Of course, it's not necessary to document *everything* at this stage. The three purposes of documentation that we discussed in Chapter 18 are relevant here. At this moment you are designing, you should choose a documentation purpose and then document to fulfill that purpose, based on your risk mitigation concerns. For example, if you have a critical QA scenario that your architecture design needs to meet, and if you will need to prove to this goal to a stakeholder who will perform an analysis, then you must take care to document the information that is relevant for him to perform a satisfactory. If you plan to hand off the system to future team members, then you should sketch a C&C view of the system, showing how it operates and how the elements provide the expected quality attributes injected in the system, showing at least the major layers or subsystems.
@@ -284,7 +284,7 @@ Practices such as the use of backlogs and Kanban boards can help you track the d
 Another tool that can be used to track design progress is a Kanban board, such as the diagram shown in Figure 20.5, with typical columns for different states of work items: "Not Yet Addressed," "Partially Addressed," and "Completely Addressed."
 
 <p align="center">
-  <img src="https://github.com/tecnico-softarch/template/blob/main/img/Figure%2020.5.png" alt="Figura 20.5 A Kanban board used to track design progress"/>
+  <img src="../img/Figure%2020.5.png" alt="Figura 20.5 A Kanban board used to track design progress"/>
 </p>
 
 **Figure 20.5** *A Kanban board used to track design progress*

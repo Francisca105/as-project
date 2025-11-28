@@ -7,15 +7,14 @@
 3. [Architectural Drivers](#3-architectural-drivers)
    - [User Story Priorities](#user-story-priorities)
    - [Quality Attribute Scenario Priorities](#quality-attribute-scenario-priorities)
-   - [Architectural Constraints](#architectural-constraints)
-   - [Architectural Priorities](#architectural-priorities)
+   - [Architectural Constraints](#architectural-constraints-priorities)
 4. [Views of the module viewtype](#4-views-of-the-module-viewtype)
    - [Decomposition View](#decomposition-view)
    - [Other Module Views](#other-module-views)
 5. [Views of the component-and-connector viewtype](#5-views-of-the-component-and-connector-viewtype)
    - [Component-and-Connector View](#component-and-connector-view)
    - [Other component-and-connector views](#other-component-and-connector-views)
-6. [Views of the allocation viewtype](#6-views-of-the-allocation-viewtypee)
+6. [Views of the allocation viewtype](views-of-the-allocation-viewtypee)
    - [Deployment view](#deployment-view)
    - [Work Assignemnt view](#work-assignment-view)
    - [Install view](#install-view)
@@ -68,19 +67,12 @@ graph TD
 |  |  |  |  |
 |  |  |  |  |
 
-### Architectural Constraints
+### Architectural Constraints Priorities
 
 | ID | Constraint | Priority |
 |----|------------|----------|
 |  |            |  |
 |  |            |  |
-
-### Architectural Priorities
-
-| ID | Driver | Priority |
-|----|--------|----------|
-|  |        |  |
-|  |        |  |
 
 ## 4. Views of the module viewtype
 
@@ -89,6 +81,7 @@ graph TD
 ```mermaid
 classDiagram
 ```
+
 #### Modules Responsibilities
 
 | Module | Responsibilities |
@@ -115,7 +108,6 @@ graph TD
 
 ### Other component-and-connector views
 
-
 ## 6. Views of the allocation viewtype
 
 ### Deployment view
@@ -135,12 +127,12 @@ classDiagram
 ```mermaid
 classDiagram
 ```
+
 #### Work Assignment
 
 | Software Element | Required | Environmental element | Provided |
 |------------------|----------|-----------------------|----------|
 |-                | -         | -                     | -        |
-
 
 ### Install view
 
@@ -148,19 +140,17 @@ classDiagram
 classDiagram
 ```
 
-
 #### Install
 
 | Software Element | Required | Environmental element | Provided |
 |------------------|----------|-----------------------|----------|
 |-                | -         | -                     | -        |
 
-
 ## 7. Sequence Diagrams
 
 ### High Priority User Stories
 
-#### US001:
+#### US001
 
 ```mermaid
 sequenceDiagram
@@ -168,14 +158,13 @@ sequenceDiagram
 
 ### High Priority Quality Attribute Scenarios
 
-#### QAS001:
+#### QAS001
 
 ```mermaid
 sequenceDiagram
 ```
 
 ## 8. Interfaces
-
 
 ## 9. Design Decisions
 
