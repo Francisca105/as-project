@@ -11,12 +11,12 @@
 
 
 **Acceptance Criteria:**
-- The user can use the system as a mobile app or a web app 
+- The user can use the system as a mobile app or a web app.
 - The user can upload files via drag and drop or file selection.
-- The system suppozrts any file type.
+- The system supports any file type.
 - The system enforces a 10 GB file size limit.
 - The user receives visual feedback on upload progress.
-- The system supports simple uploads for small files.
+- For small files, the system supports simple uploads
 - The system supports resumable uploads when the file size is large and there is a high chance of network interruption.
 
 ---
