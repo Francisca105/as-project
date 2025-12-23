@@ -159,9 +159,10 @@ If it is necessary to backtrack at the end of the Round M of Design Plan N to a 
 You must submit a GitHub repository containing **both** the raw LLM outputs and your refined Expert versions, organized strictly as follows. **Ensure the root `README.md` of your repository contains the "Student, Tool & Consent Identification" table.**
 
 ```text
+README.md (Must include Student Identification Table)
 AttributeDrivenDesign/
 GoogleDrive/
-├── README.md (Must include Student Identification Table)
+|── CaseStudyDescription.md (Provided file)
 ├── Architecture/
 │   ├── ExpertDesignPlan[...].md
 │   ├── LLMDesignPlan[...].md
@@ -188,11 +189,9 @@ GoogleDrive/
     ├── SystemContext/
     │   ├── ExpertSystemContext.md
     │   └── LLMSystemContext.md
-    ├── UserStories/
-    │   ├── ExpertUserStories[...].md
-    │   └── LLMUserStories[...].md
-    └── CaseStudyDescription.md (Provided file)
-README.md
+    └── UserStories/
+        ├── ExpertUserStories[...].md
+        └── LLMUserStories[...].md
 ````
 
 -----
