@@ -160,38 +160,39 @@ You must submit a GitHub repository containing **both** the raw LLM outputs and 
 
 ```text
 AttributeDrivenDesign/
-└── GoogleDrive/
-    ├── README.md (Must include Student Identification Table)
-    ├── Architecture/
-    │   ├── ExpertDesignPlan[...].md
-    │   ├── LLMDesignPlan[...].md
-    │   ├── Design/
-    │   │   ├── ExpertArchitecture[...].md
-    │   │   └── LLMArchitecture[...]].md
-    │   └── Rounds/
-    │       ├── ExpertRound[...].md
-    │       └── LLMRound[...].md
-    └── Requirements/
-        ├── ExpertPriorities[...].md
-        ├── LLMPriorities[...].md
-        ├── Constraints/
-        │   ├── ExpertConstraints[...].md
-        │   └── LLMConstraints[...].md
-        ├── QualityAttributes/
-        │   ├── ExpertQualityAttributes.md
-        │   └── LLMQualityAttributes.md
-        ├── Scenarios/
-        │   ├── ExpertQualityAttributesScenarios[...].md
-        │   ├── ExpertQualityAvailabilityScenarios.md
-        │   ├── LLMQualityAvailabilityScenarios.md
-        │   └── ... (Other attributes)
-        ├── SystemContext/
-        │   ├── ExpertSystemContext.md
-        │   └── LLMSystemContext.md
-        ├── UserStories/
-        │   ├── ExpertUserStories[...].md
-        │   └── LLMUserStories[...].md
-        └── CaseStudyDescription.md (Provided file)
+GoogleDrive/
+├── README.md (Must include Student Identification Table)
+├── Architecture/
+│   ├── ExpertDesignPlan[...].md
+│   ├── LLMDesignPlan[...].md
+│   ├── Design/
+│   │   ├── ExpertArchitecture[...].md
+│   │   └── LLMArchitecture[...]].md
+│   └── Rounds/
+│       ├── ExpertRound[...].md
+│       └── LLMRound[...].md
+└── Requirements/
+    ├── ExpertPriorities[...].md
+    ├── LLMPriorities[...].md
+    ├── Constraints/
+    │   ├── ExpertConstraints[...].md
+    │   └── LLMConstraints[...].md
+    ├── QualityAttributes/
+    │   ├── ExpertQualityAttributes.md
+    │   └── LLMQualityAttributes.md
+    ├── Scenarios/
+    │   ├── ExpertQualityAttributesScenarios[...].md
+    │   ├── ExpertQualityAvailabilityScenarios.md
+    │   ├── LLMQualityAvailabilityScenarios.md
+    │   └── ... (Other attributes)
+    ├── SystemContext/
+    │   ├── ExpertSystemContext.md
+    │   └── LLMSystemContext.md
+    ├── UserStories/
+    │   ├── ExpertUserStories[...].md
+    │   └── LLMUserStories[...].md
+    └── CaseStudyDescription.md (Provided file)
+README.md
 ````
 
 -----
