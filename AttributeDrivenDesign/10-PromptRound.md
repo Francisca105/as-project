@@ -8,7 +8,7 @@ Consider the most recent requirements @ExpertUsersStories[pX-rY].md, @ExpertSyst
 
 Given the current state of the architecture design in @ExpertArchitecture-pN-r(M-1).md, proceed to execute the next round, where M-1 is the number of the round in design plan N.
 
-Create a document for the round named @LLMRound-pN-rM.md according to the template @TemplateRound.md. 
+Create a document for the round named @LLMRound-pN-rM.md according to the template @TemplateRound.md. If you decide to execute the round in more of one iteration, then, for each iteration, discriminate step 2 no step 7 in the @TemplateRound.md.
 Create a document for the result of the round @LLMArchitecture-pN-rM.md that results the application of the round to @ExpertArchitecture-pN-r(M-1).md.
 
 We will go step by step in the ADD process. At the end of each step you will pause and wait for me to review and confirm we can continue.
