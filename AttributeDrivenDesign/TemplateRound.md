@@ -56,7 +56,7 @@ Given the selection between the following alternatives:
 - Alternative 1: SWOT analysis
 - Alternative 2: SWOT analysis
 
-## Step 5: Instantiate Architectural Elements, Sketch Views, Allocate Responsibilities, and Define Interfaces
+## Step 5: Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces
 
 In this step, we will apply the design concepts identified in Step 4 the software elements to refine chosen in Step 3 in order to create structures (module, component-and-connector, allocation):
 
