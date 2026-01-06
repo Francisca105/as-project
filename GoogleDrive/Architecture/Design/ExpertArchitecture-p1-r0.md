@@ -178,39 +178,63 @@ graph TD
 ### High Priority User Stories
 
 #### US-1.1: Upload Files
-
 ```mermaid
 sequenceDiagram
 ```
 
 #### US-1.2: Download Files
-
 ```mermaid
 sequenceDiagram
 ```
 
 #### US-2.1: Cross-Device Synchronization
-
 ```mermaid
 sequenceDiagram
 ```
 
 #### US-2.2: Conflict Resolution
+```mermaid
+sequenceDiagram
+```
 
+#### US-4.1: Share Files
+```mermaid
+sequenceDiagram
+```
+
+#### US-5.1: Data Encryption
 ```mermaid
 sequenceDiagram
 ```
 
 ### High Priority Quality Attribute Scenarios
 
-#### SC-001: User Base Growth (Horizontal Scaling)
-
+#### SC-001: User Base Growth
 ```mermaid
 sequenceDiagram
 ```
 
 #### PF-002: Peak Traffic Handling
+```mermaid
+sequenceDiagram
+```
 
+#### PF-001: Delta Sync Efficiency
+```mermaid
+sequenceDiagram
+```
+
+#### AV-001: Storage Server Region Outage
+```mermaid
+sequenceDiagram
+```
+
+#### AV-002: Load Balancer Failure
+```mermaid
+sequenceDiagram
+```
+
+#### AV-003: Metadata Database Node Failure
 ```mermaid
 sequenceDiagram
 ```
