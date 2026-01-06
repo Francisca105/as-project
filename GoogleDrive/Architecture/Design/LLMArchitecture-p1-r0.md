@@ -56,56 +56,56 @@ graph TD
 
 ### External Actors
 
-| Actor | Description |
-|-------|-------------|
-| **Registered User** | The primary human actor who has an account on the platform. They interact with the system via web or mobile applications to upload, download, organize, synchronize, and share files. |
-| **Cloud Storage Provider** | An external infrastructure service (e.g., Amazon S3) responsible for the persistent storage of encrypted file blocks. It provides high durability availability. |
-| **Cold Storage Provider** | An external service (e.g., Amazon S3 Glacier) used for cost-effective storage of inactive data or older file versions to optimize costs. |
-| **Push Notification Gateway** | An external service (e.g., Firebase, APNS) used to deliver real-time notifications to the user's mobile devices regarding shared file activities or updates. |
+| Actor                               | Description                                                                                                                                                                           |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Registered User**           | The primary human actor who has an account on the platform. They interact with the system via web or mobile applications to upload, download, organize, synchronize, and share files. |
+| **Cloud Storage Provider**    | An external infrastructure service (e.g., Amazon S3) responsible for the persistent storage of encrypted file blocks. It provides high durability availability.                       |
+| **Cold Storage Provider**     | An external service (e.g., Amazon S3 Glacier) used for cost-effective storage of inactive data or older file versions to optimize costs.                                              |
+| **Push Notification Gateway** | An external service (e.g., Firebase, APNS) used to deliver real-time notifications to the user's mobile devices regarding shared file activities or updates.                          |
 
 ## 3. Architectural Drivers
 
 ### User Story Priorities
 
-| ID | User Story Name | Description | Priority |
-|----|----------------|------------|----------|
-| US-1.1 | Upload Files | Users can upload files (up to 10GB) via drag & drop or selection. | **P1** |
-| US-1.2 | Download Files | Users can retrieve stored files securely. | **P1** |
+| ID     | User Story Name              | Description                                                               | Priority     |
+| ------ | ---------------------------- | ------------------------------------------------------------------------- | ------------ |
+| US-1.1 | Upload Files                 | Users can upload files (up to 10GB) via drag & drop or selection.         | **P1** |
+| US-1.2 | Download Files               | Users can retrieve stored files securely.                                 | **P1** |
 | US-2.1 | Cross-Device Synchronization | Changes on one device propagate to others automatically using delta sync. | **P1** |
-| US-2.2 | Conflict Resolution | Users are informed of concurrent mods and can resolve conflicts. | **P1** |
-| US-4.1 | Share Files | Users can grant access rights to specific other users. | **P1** |
-| US-5.1 | Data Encryption | Files are encrypted before being stored and decrypted upon download. | **P1** |
+| US-2.2 | Conflict Resolution          | Users are informed of concurrent mods and can resolve conflicts.          | **P1** |
+| US-4.1 | Share Files                  | Users can grant access rights to specific other users.                    | **P1** |
+| US-5.1 | Data Encryption              | Files are encrypted before being stored and decrypted upon download.      | **P1** |
 
 ### Quality Attribute Scenario Priorities
 
-| ID | Scenario Name | Description | Priority |
-|----|---------------|-------------|----------|
-| AV-001 | Storage Server Region Outage | Complete outage in one storage region; failover to replica with 0% data loss. | **P1** |
-| AV-002 | Load Balancer Failure | Primary LB stops responding; secondary takes over in < 5s. | **P1** |
-| AV-003 | Metadata Database Node Failure | Node crash; failover to replica with 0% data loss. | **P1** |
-| PF-001 | Delta Sync Efficiency | Upload only modified blocks for large files to save bandwidth. | **P1** |
-| PF-002 | Peak Traffic Handling | Handle 480 QPS (10M DAU) without latency degradation. | **P1** |
-| SC-001 | User Base Growth | Scale horizontally (web servers) to support growth from 10M to 15M DAU. | **P1** |
-| SC-002 | Storage Capacity Expansion | Auto-move inactive data to cold storage when approaching capacity (500PB). | **P1** |
-| SE-001 | Data Encryption at Rest | Attacker gaining physical access cannot read stored files. | **P1** |
-| SE-002 | Secure Transmission | All traffic encrypted via HTTPS/SSL. | **P1** |
-| SE-003 | Access Control | Users can only access files they are authorized for (ACL check). | **P1** |
-| SE-004 | Access Revocation | Revoked access stops recipient from viewing/downloading immediately. | **P1** |
+| ID     | Scenario Name                  | Description                                                                   | Priority     |
+| ------ | ------------------------------ | ----------------------------------------------------------------------------- | ------------ |
+| AV-001 | Storage Server Region Outage   | Complete outage in one storage region; failover to replica with 0% data loss. | **P1** |
+| AV-002 | Load Balancer Failure          | Primary LB stops responding; secondary takes over in < 5s.                    | **P1** |
+| AV-003 | Metadata Database Node Failure | Node crash; failover to replica with 0% data loss.                            | **P1** |
+| PF-001 | Delta Sync Efficiency          | Upload only modified blocks for large files to save bandwidth.                | **P1** |
+| PF-002 | Peak Traffic Handling          | Handle 480 QPS (10M DAU) without latency degradation.                         | **P1** |
+| SC-001 | User Base Growth               | Scale horizontally (web servers) to support growth from 10M to 15M DAU.       | **P1** |
+| SC-002 | Storage Capacity Expansion     | Auto-move inactive data to cold storage when approaching capacity (500PB).    | **P1** |
+| SE-001 | Data Encryption at Rest        | Attacker gaining physical access cannot read stored files.                    | **P1** |
+| SE-002 | Secure Transmission            | All traffic encrypted via HTTPS/SSL.                                          | **P1** |
+| SE-003 | Access Control                 | Users can only access files they are authorized for (ACL check).              | **P1** |
+| SE-004 | Access Revocation              | Revoked access stops recipient from viewing/downloading immediately.          | **P1** |
 
 ### Architectural Constraints Priorities
 
-| ID | Constraint | Description | Priority |
-|----|------------|-------------|----------|
-| C-1 | File Size Limit | Individual uploads must not exceed 10 GB. | **P1** |
-| C-2 | Encryption | All data encrypted in transit (SSL) and at rest. | **P1** |
-| C-3 | Cloud Storage | Active data in S3; Inactive data in Glacier. | **P1** |
-| C-4 | Supported Platforms | Support for Web and Mobile clients. | **P1** |
-| C-5 | Consistency Model | Strong consistency required. | **P1** |
-| C-6 | Security | Auth required; HTTPS mandatory. | **P1** |
-| C-7 | Reliability | Data loss is unacceptable; high availability required. | **P1** |
-| C-8 | Metadata Database | Must use ACID-compliant RDBMS. | **P1** |
-| C-9 | Scalability | Must scale to 50M total users / 10M DAU. | **P1** |
-| C-10 | Sync Logic | Delta sync and resumable uploads required. | **P1** |
+| ID   | Constraint          | Description                                            | Priority     |
+| ---- | ------------------- | ------------------------------------------------------ | ------------ |
+| C-1  | File Size Limit     | Individual uploads must not exceed 10 GB.              | **P1** |
+| C-2  | Encryption          | All data encrypted in transit (SSL) and at rest.       | **P1** |
+| C-3  | Cloud Storage       | Active data in S3; Inactive data in Glacier.           | **P1** |
+| C-4  | Supported Platforms | Support for Web and Mobile clients.                    | **P1** |
+| C-5  | Consistency Model   | Strong consistency required.                           | **P1** |
+| C-6  | Security            | Auth required; HTTPS mandatory.                        | **P1** |
+| C-7  | Reliability         | Data loss is unacceptable; high availability required. | **P1** |
+| C-8  | Metadata Database   | Must use ACID-compliant RDBMS.                         | **P1** |
+| C-9  | Scalability         | Must scale to 50M total users / 10M DAU.               | **P1** |
+| C-10 | Sync Logic          | Delta sync and resumable uploads required.             | **P1** |
 
 ## 4. Views of the module viewtype
 
@@ -116,9 +116,9 @@ graph TD
 #### Modules Responsibilities
 
 | Module | Responsibilities |
-|--------|------------------|
-|        | -  |
-|        | -  |
+| ------ | ---------------- |
+|        | -                |
+|        | -                |
 
 ### Other Module Views
 
@@ -133,9 +133,9 @@ graph TD
 #### Component-and-connector Responsibilities
 
 | Component-and-Connector | Responsibilities | Architectural Style |
-|-------------------------|------------------|---------------------|
-|                         | -  | - |
-|                         | -  | - |
+| ----------------------- | ---------------- | ------------------- |
+|                         | -                | -                   |
+|                         | -                | -                   |
 
 ### Other component-and-connector views
 
@@ -150,8 +150,8 @@ graph TD
 #### Deployment
 
 | Software Element | Required | Environmental element | Provided |
-|------------------|----------|-----------------------|----------|
-|-                | -         | -                     | -        |
+| ---------------- | -------- | --------------------- | -------- |
+| -                | -        | -                     | -        |
 
 ### Work Assignment view
 
@@ -160,8 +160,8 @@ graph TD
 #### Work Assignment
 
 | Software Element | Required | Environmental element | Provided |
-|------------------|----------|-----------------------|----------|
-|-                | -         | -                     | -        |
+| ---------------- | -------- | --------------------- | -------- |
+| -                | -        | -                     | -        |
 
 ### Install view
 
@@ -170,8 +170,8 @@ graph TD
 #### Install
 
 | Software Element | Required | Environmental element | Provided |
-|------------------|----------|-----------------------|----------|
-|-                | -         | -                     | -        |
+| ---------------- | -------- | --------------------- | -------- |
+| -                | -        | -                     | -        |
 
 ## 7. Sequence Diagrams
 
@@ -181,41 +181,12 @@ graph TD
 
 ```mermaid
 sequenceDiagram
-    participant User
-    participant System
-    User->>System: Upload File
-    System-->>User: Ack
-```
-
-#### US-1.2: Download Files
-
-```mermaid
-sequenceDiagram
-    participant User
-    participant System
-    User->>System: Download File
-    System-->>User: File Stream
-```
-
-#### US-2.1: Cross-Device Synchronization
-
-```mermaid
-sequenceDiagram
-    participant DeviceA
-    participant System
-    participant DeviceB
-    DeviceA->>System: File Changed
-    System->>DeviceB: Notify Change
 ```
 
 #### US-2.2: Conflict Resolution
 
 ```mermaid
 sequenceDiagram
-    participant User
-    participant System
-    User->>System: Write Conflict
-    System-->>User: Prompt Resolution
 ```
 
 ### High Priority Quality Attribute Scenarios
@@ -224,21 +195,12 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    participant Load
-    participant Balancer
-    participant NewServer
-    Load->>Balancer: Increased Traffic
-    Balancer->>NewServer: Distribute Request
 ```
 
 #### PF-002: Peak Traffic Handling
 
 ```mermaid
 sequenceDiagram
-    participant Users
-    participant System
-    Users->>System: 480 QPS Load
-    System-->>Users: Responses < 200ms
 ```
 
 ## 8. Interfaces
@@ -248,6 +210,6 @@ sequenceDiagram
 ## 9. Design Decisions
 
 | Driver | Decision | Rationale | Alternatives and trade-off |
-|--------|----------|-----------|----------------------------|
+| ------ | -------- | --------- | -------------------------- |
 | -      | -        | -         | -                          |
 | -      | -        | -         | -                          |
