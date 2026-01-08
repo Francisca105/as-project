@@ -56,8 +56,8 @@ For this step, we will consider the following design concepts to apply to the so
 - **N-Tier Architecture (Layered)**: To separate presentation (clients), application logic (API servers), and data storage.
 - **Control Plane / Data Plane Separation**: Distinct separation between handling file metadata (Control - API Servers) and actual file content (Data - Block Servers/S3).
 - **Load Balanced Cluster**: To allow horizontal scaling of the stateless application layer (SC-001).
-- **API Gateway**: To provide a single entry point for Web and Mobile clients (C-4) and handle routing/auth.
-- **Database-per-Service**: To decouple metadata management from other concerns (though for this round, we focus on the core metadata service).
+- **API Gateway**: Provides a single entry point for both Web and Mobile clients (C-4) and handles routing/auth.
+- **Database-per-Service**: Decouples metadata management from other concerns.
 
 **Architectural tactics**
 
@@ -73,9 +73,9 @@ For this step, we will consider the following design concepts to apply to the so
 
 **Design Decisions**:
 
-1. **Split Control and Data Plane**: Separate the flow of file content (Data) from file attributes (Metadata). This is critical for performance (PF-002) because file content handles GBs of data, while metadata handles KBs.
+1. **Split Control and Data Plane**: Separate the flow of file content (data) from file attributes (metadata). This is critical for performance (PF-002) because file content handles GBs of data, while metadata handles KBs.
 2. **Use S3 for Blob Storage**: Direct satisfaction of C-3.
-3. **Use RDBMS for Metadata**: Direct satisfaction of C-8, ensuring ACID properties for file structure.
+3. **Use RDBMS for Metadata**: Direct satisfaction of C-8.
 
 ## Step 5: Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces
 
