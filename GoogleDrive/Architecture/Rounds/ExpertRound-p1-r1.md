@@ -59,10 +59,17 @@ For this step, we will consider the following design concepts to apply to the so
 - **API Gateway**: To provide a single entry point for Web and Mobile clients (C-4) and handle routing/auth.
 - **Database-per-Service**: To decouple metadata management from other concerns (though for this round, we focus on the core metadata service).
 
+**Architectural tactics**
+
+- **Scale Out (Horizontal Scaling)**: Adding more instances of API Servers to handle increased load (SC-001).
+- **Stateless Services**: Ensuring API servers do not store session state locally, enabling valid load balancing and failover.
+- **Defer to External Service**: Using Amazon S3 for file storage (C-3).
+
 **Reference Architectures**:
 
 - **Microservices Architecture**: Chosen to satisfy the scalability (SC-001) and independent deployment requirements. It allows us to scale the "Block Service" (heavy I/O) independently from the "Metadata Service" (transactional).
 - **Three-Tier Architecture (Logical)**: Presentation (Clients), Application Logic (Services), Data (DB/Object Storage).
+- **Cloud-Native Web Application**: Load Balancer -> Stateless API Servers -> Managed Database & Object Storage.
 
 **Design Decisions**:
 
