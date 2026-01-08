@@ -1,4 +1,4 @@
-# tArchitecture Document
+# Architecture Document
 
 ## Table of Contents
 
