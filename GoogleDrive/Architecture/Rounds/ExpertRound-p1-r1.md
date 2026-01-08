@@ -69,7 +69,6 @@ For this step, we will consider the following design concepts to apply to the so
 
 - **Microservices Architecture**: Chosen to satisfy the scalability (SC-001) and independent deployment requirements. It allows us to scale the "Block Service" (heavy I/O) independently from the "Metadata Service" (transactional).
 - **Three-Tier Architecture (Logical)**: Presentation (Clients), Application Logic (Services), Data (DB/Object Storage).
-- **Cloud-Native Web Application**: Load Balancer -> Stateless API Servers -> Managed Database & Object Storage.
 
 **Design Decisions**:
 
