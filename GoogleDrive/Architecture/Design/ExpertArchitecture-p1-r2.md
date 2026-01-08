@@ -318,7 +318,7 @@ sequenceDiagram
     participant DB as Metadata DB
 
     Note over C: User saves file "Doc.txt"
-    C->>C: Chunk file (Block1, Block2)\nHash Blocks (H1, H2)
+    C->>C: Chunk file (Block1, Block2); Hash Blocks (H1, H2)
   
     C->>API: POST /files/commit/check_blocks {H1, H2}
     API->>DB: Check existence of H1, H2
@@ -369,7 +369,7 @@ sequenceDiagram
     participant MQ as Message Queue
 
     C->>NS: HTTP GET /notifications/poll (Long Poll)
-    Note right of NS: Connection held open...\n(Timeout 60s)
+    Note right of NS: Connection held open... (Timeout 60s)
   
     MQ->>NS: Event: FileID 123 Updated
     NS-->>C: HTTP 200 OK {Event: FileUpdated, ID: 123}
