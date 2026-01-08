@@ -94,18 +94,19 @@ graph TD
 
 ### Architectural Constraints Priorities
 
-| ID   | Constraint          | Description                                            | Priority     |
-| ---- | ------------------- | ------------------------------------------------------ | ------------ |
-| C-1  | File Size Limit     | Individual uploads must not exceed 10 GB.              | **P1** |
-| C-2  | Encryption          | All data encrypted in transit (SSL) and at rest.       | **P1** |
-| C-3  | Cloud Storage       | Active data in S3; Inactive data in Glacier.           | **P1** |
-| C-4  | Supported Platforms | Support for Web and Mobile clients.                    | **P1** |
-| C-5  | Consistency Model   | Strong consistency required.                           | **P1** |
-| C-6  | Security            | Auth required; HTTPS mandatory.                        | **P1** |
-| C-7  | Reliability         | Data loss is unacceptable; high availability required. | **P1** |
-| C-8  | Metadata Database   | Must use ACID-compliant RDBMS.                         | **P1** |
-| C-9  | Scalability         | Must scale to 50M total users / 10M DAU.               | **P1** |
-| C-10 | Sync Logic          | Delta sync and resumable uploads required.             | **P1** |
+| ID   | Constraint                       | Description                                                                | Priority     |
+| ---- | -------------------------------- | -------------------------------------------------------------------------- | ------------ |
+| C-1  | File Size Limit                  | Individual uploads must not exceed 10 GB.                                  | **P1** |
+| C-2  | Encryption                       | All data encrypted in transit (SSL) and at rest.                           | **P1** |
+| C-3  | Cloud Storage                    | Active data in S3; Inactive data in Glacier.                               | **P1** |
+| C-4  | Supported Platforms              | Support for Web and Mobile clients.                                        | **P1** |
+| C-5  | Consistency Model                | Strong consistency required.                                               | **P1** |
+| C-6  | Security                         | Auth required; HTTPS mandatory.                                            | **P1** |
+| C-7  | Reliability                      | Data loss is unacceptable; high availability required.                     | **P1** |
+| C-8  | Metadata Database                | Must use ACID-compliant RDBMS.                                             | **P1** |
+| C-9  | Scalability                      | Must scale to 50M total users / 10M DAU.                                   | **P1** |
+| C-10 | Sync Logic                       | Delta sync and resumable uploads required.                                 | **P1** |
+| C-11 | Notification and Offline Support | Long polling and offline support are important but implementation details. | P2           |
 
 ## 4. Views of the module viewtype
 

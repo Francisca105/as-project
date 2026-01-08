@@ -67,18 +67,18 @@ graph TD
 
 ### User Story Priorities
 
-| ID     | User Story Name              | Description                                                                 | Priority |
-| ------ | ---------------------------- | --------------------------------------------------------------------------- | -------- |
-| US-1.1 | Upload Files                 | Users can upload files (up to 10GB) via drag & drop or file selection.       | **P1** |
-| US-1.2 | Download Files               | Users can securely retrieve their stored files.                              | **P1** |
-| US-1.3 | Organize Files               | Users can organize files using folders, renaming, and basic metadata.       | **P2** |
-| US-2.1 | Cross-Device Synchronization | Changes on one device propagate to others automatically using delta sync.   | **P1** |
-| US-2.2 | Conflict Resolution          | Users are notified of concurrent modifications and can resolve conflicts.   | **P1** |
-| US-3.1 | View File Revisions          | Users can view the version history of a file.                                | **P2** |
-| US-3.2 | Restore Previous Versions    | Users can restore a file to a previous version.                              | **P2** |
-| US-4.1 | Share Files                  | Users can grant read/write access to specific other users.                   | **P1** |
-| US-4.2 | Activity Notifications       | Users receive notifications for file changes and sharing activity.          | **P2** |
-| US-5.1 | Data Encryption              | Files are encrypted before storage and decrypted upon download.             | **P1** |
+| ID     | User Story Name              | Description                                                               | Priority     |
+| ------ | ---------------------------- | ------------------------------------------------------------------------- | ------------ |
+| US-1.1 | Upload Files                 | Users can upload files (up to 10GB) via drag & drop or file selection.    | **P1** |
+| US-1.2 | Download Files               | Users can securely retrieve their stored files.                           | **P1** |
+| US-1.3 | Organize Files               | Users can organize files using folders, renaming, and basic metadata.     | **P2** |
+| US-2.1 | Cross-Device Synchronization | Changes on one device propagate to others automatically using delta sync. | **P1** |
+| US-2.2 | Conflict Resolution          | Users are notified of concurrent modifications and can resolve conflicts. | **P1** |
+| US-3.1 | View File Revisions          | Users can view the version history of a file.                             | **P2** |
+| US-3.2 | Restore Previous Versions    | Users can restore a file to a previous version.                           | **P2** |
+| US-4.1 | Share Files                  | Users can grant read/write access to specific other users.                | **P1** |
+| US-4.2 | Activity Notifications       | Users receive notifications for file changes and sharing activity.        | **P2** |
+| US-5.1 | Data Encryption              | Files are encrypted before storage and decrypted upon download.           | **P1** |
 
 ### Quality Attribute Scenario Priorities
 
@@ -87,36 +87,36 @@ graph TD
 | AV-001 | Storage Server Region Outage   | Complete outage in one storage region; failover to replica with 0% data loss. | **P1** |
 | AV-002 | Load Balancer Failure          | Primary LB stops responding; secondary takes over in < 5s.                    | **P1** |
 | AV-003 | Metadata Database Node Failure | Node crash; failover to replica with 0% data loss.                            | **P1** |
-| AV-004 | Network Connection Drops       | Uploads/downloads resume after temporary network interruptions.              | **P2** |
+| AV-004 | Network Connection Drops       | Uploads/downloads resume after temporary network interruptions.               | **P2** |
 | PF-001 | Delta Sync Efficiency          | Upload only modified blocks for large files to save bandwidth.                | **P1** |
 | PF-002 | Peak Traffic Handling          | Handle 480 QPS (10M DAU) without latency degradation.                         | **P1** |
-| PF-003 | Real-Time Synchronization      | File changes propagate to other devices with minimal delay.                  | **P2** |
+| PF-003 | Real-Time Synchronization      | File changes propagate to other devices with minimal delay.                   | **P2** |
 | SC-001 | User Base Growth               | Scale horizontally (web servers) to support growth from 10M to 15M DAU.       | **P1** |
 | SC-002 | Storage Capacity Expansion     | Auto-move inactive data to cold storage when approaching capacity (500PB).    | **P1** |
-| SC-003 | New User Registration          | System supports increasing new-user signups without performance impact.      | **P2** |
+| SC-003 | New User Registration          | System supports increasing new-user signups without performance impact.       | **P2** |
 | SE-001 | Data Encryption at Rest        | Attacker gaining physical access cannot read stored files.                    | **P1** |
 | SE-002 | Secure Transmission            | All traffic encrypted via HTTPS/SSL.                                          | **P1** |
 | SE-003 | Access Control                 | Users can only access files they are authorized for (ACL check).              | **P1** |
 | SE-004 | Access Revocation              | Revoked access stops recipient from viewing/downloading immediately.          | **P1** |
-| US-001 | Conflict Resolution UI         | UI allows users to resolve file conflicts caused by concurrent edits.        | **P2** |
-| US-002 | Upload Progress Feedback       | Users see real-time progress indicators for large file uploads.              | **P3** |
-| US-003 | File List Navigation           | Users can navigate and manage files via drag & drop interactions.            | **P3** |
-
+| US-001 | Conflict Resolution UI         | UI allows users to resolve file conflicts caused by concurrent edits.         | **P2** |
+| US-002 | Upload Progress Feedback       | Users see real-time progress indicators for large file uploads.               | **P3** |
+| US-003 | File List Navigation           | Users can navigate and manage files via drag & drop interactions.             | **P3** |
 
 ### Architectural Constraints Priorities
 
-| ID   | Constraint          | Description                                            | Priority     |
-| ---- | ------------------- | ------------------------------------------------------ | ------------ |
-| C-1  | File Size Limit     | Individual uploads must not exceed 10 GB.              | **P1** |
-| C-2  | Encryption          | All data encrypted in transit (SSL) and at rest.       | **P1** |
-| C-3  | Cloud Storage       | Active data in S3; Inactive data in Glacier.           | **P1** |
-| C-4  | Supported Platforms | Support for Web and Mobile clients.                    | **P1** |
-| C-5  | Consistency Model   | Strong consistency required.                           | **P1** |
-| C-6  | Security            | Auth required; HTTPS mandatory.                        | **P1** |
-| C-7  | Reliability         | Data loss is unacceptable; high availability required. | **P1** |
-| C-8  | Metadata Database   | Must use ACID-compliant RDBMS.                         | **P1** |
-| C-9  | Scalability         | Must scale to 50M total users / 10M DAU.               | **P1** |
-| C-10 | Sync Logic          | Delta sync and resumable uploads required.             | **P1** |
+| ID   | Constraint                       | Description                                                               | Priority     |
+| ---- | -------------------------------- | ------------------------------------------------------------------------- | ------------ |
+| C-1  | File Size Limit                  | Individual uploads must not exceed 10 GB.                                 | **P1** |
+| C-2  | Encryption                       | All data encrypted in transit (SSL) and at rest.                          | **P1** |
+| C-3  | Cloud Storage                    | Active data in S3; Inactive data in Glacier.                              | **P1** |
+| C-4  | Supported Platforms              | Support for Web and Mobile clients.                                       | **P1** |
+| C-5  | Consistency Model                | Strong consistency required.                                              | **P1** |
+| C-6  | Security                         | Auth required; HTTPS mandatory.                                           | **P1** |
+| C-7  | Reliability                      | Data loss is unacceptable; high availability required.                    | **P1** |
+| C-8  | Metadata Database                | Must use ACID-compliant RDBMS.                                            | **P1** |
+| C-9  | Scalability                      | Must scale to 50M total users / 10M DAU.                                  | **P1** |
+| C-10 | Sync Logic                       | Delta sync and resumable uploads required.                                | **P1** |
+| C-11 | Notification and Offline Support | Long polling and offline support are important but implementation details | **P2** |
 
 ## 4. Views of the module viewtype
 
@@ -189,31 +189,37 @@ graph TD
 ### High Priority User Stories
 
 #### US-1.1: Upload Files
+
 ```mermaid
 sequenceDiagram
 ```
 
 #### US-1.2: Download Files
+
 ```mermaid
 sequenceDiagram
 ```
 
 #### US-2.1: Cross-Device Synchronization
+
 ```mermaid
 sequenceDiagram
 ```
 
 #### US-2.2: Conflict Resolution
+
 ```mermaid
 sequenceDiagram
 ```
 
 #### US-4.1: Share Files
+
 ```mermaid
 sequenceDiagram
 ```
 
 #### US-5.1: Data Encryption
+
 ```mermaid
 sequenceDiagram
 ```
@@ -221,31 +227,37 @@ sequenceDiagram
 ### High Priority Quality Attribute Scenarios
 
 #### SC-001: User Base Growth
+
 ```mermaid
 sequenceDiagram
 ```
 
 #### PF-002: Peak Traffic Handling
+
 ```mermaid
 sequenceDiagram
 ```
 
 #### PF-001: Delta Sync Efficiency
+
 ```mermaid
 sequenceDiagram
 ```
 
 #### AV-001: Storage Server Region Outage
+
 ```mermaid
 sequenceDiagram
 ```
 
 #### AV-002: Load Balancer Failure
+
 ```mermaid
 sequenceDiagram
 ```
 
 #### AV-003: Metadata Database Node Failure
+
 ```mermaid
 sequenceDiagram
 ```

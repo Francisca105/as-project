@@ -20,36 +20,30 @@
 
 ## Step 3: Choose One or More Elements of the System to Refine
 
-For this step the software elements to refine will be:
+To implement the synchronization pipeline, we must refine the following elements identified in Round 1:
 
 **Modules**
-   -
 
--
+- **Client Module**: This needs significant expansion. It isn't just a UI; it needs a "Sync Engine" responsible for monitoring the file system, calculating file checksums/hashes, chunking files, and managing the upload/download queue.
+- **Block Service Module**: Needs to be refined to handle individual block operations (check existence, upload, retrieve) rather than just "file" operations.
+- **API Service Module**: Needs to handle the "commit" phase of a synchronization, ensuring atomic updates to file metadata and detecting conflicts.
+- **Notification Service**: A new internal element (hinted at in Round 1 context but not detailed) is required to manage the connection state with online clients and trigger updates.
 
 **Components-and-Connectors**
-   -
-
--
+-------------------------
 
 ## Step 4: Choose One or More Design Concepts That Satisfy the Selected Drivers
 
 For this step, we will consider the following design concepts to apply to the software elements to refine:
 
 **Architectural tactics**
-   -
-
--
+---------------------
 
 **Architectural patterns**
-   -
-
--
+----------------------
 
 **Reference architectures**
-   -
-
--
+-----------------------
 
 Given the selection between the following alternatives:
 
@@ -61,32 +55,34 @@ Given the selection between the following alternatives:
 In this step, we will apply the design concepts identified in Step 4 the software elements to refine chosen in Step 3 in order to create structures (module, component-and-connector, allocation):
 
 1. Software Element:
+
    - Instantiating elements
    - Associating responsibilities and identifying properties
    - Establish relationships between elements
    - Designing interfaces
-
 2. Software Element: how the concept is applied
-    - Instantiating elements
-    - Associating responsibilities and identifying properties
-    - Establish relationships between elements
-    - Designing interfaces
+
+   - Instantiating elements
+   - Associating responsibilities and identifying properties
+   - Establish relationships between elements
+   - Designing interfaces
 
 ## Step 6: Sketch Views and Record Design Decisions
 
 In this step, we will sketch the views and record the decisions, to preserve the results of the previous steps
 
 1. Module viewtype views:
+
    - View
    - Decision
-
 2. Component-and-connector viewtype views:
-    - View
-    - Decision
 
+   - View
+   - Decision
 3. Allocation viewtype views:
-    - View
-    - Decision
+
+   - View
+   - Decision
 
 Each view includes:
 
@@ -112,27 +108,26 @@ Please review the current progress and let me know if you'd like to:
 3. Verify the need for new user stories and, if so, describe them using
 
 #### US-1.1:
-**As a**   
-**I want to**   
+
+**As a**
+**I want to**
 **So that**
 
 **Acceptance Criteria:**
-
 
 4. Verify the need for new quality scenarios and, if so, describe them using
 
 ### QAS-001
 
-| Element | Description |
-|---------|-------------|
-| **Scenario ID** |             |
+| Element                     | Description   |
+| --------------------------- | ------------- |
+| **Scenario ID**       |               |
 | **Quality Attribute** | [QualityName] |
-| **Source** |             |
-| **Stimulus** |             |
-| **Artifact** |             |
-| **Environment** |             |
-| **Response** |             |
-| **Response Measure** |             |
-
+| **Source**            |               |
+| **Stimulus**          |               |
+| **Artifact**          |               |
+| **Environment**       |               |
+| **Response**          |               |
+| **Response Measure**  |               |
 
 5. Move forward with the next iteration
