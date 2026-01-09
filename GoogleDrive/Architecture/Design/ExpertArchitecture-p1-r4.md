@@ -249,44 +249,72 @@ graph LR
 
 ### Deployment view
 
-The deployment view now explicitly illustrates the **Multi-Availability Zone (Multi-AZ)** strategy for High Availability.
+The deployment view now explicitly illustrates the **Multi-Availability Zone (Multi-AZ)** strategy for High Availability using the platform's allocation structure.
 
 ```mermaid
-graph TD
-    subgraph "AWS Region"
-        LB[ALB (Application Load Balancer)]
-        
-        subgraph "Availability Zone A"
-            API_A[API ASG (Zone A)]
-            Block_A[Block ASG (Zone A)]
-            RDS_Primary[(RDS Primary)]
-        end
+classDiagram
+    class ProductionEnvironment {
+        <<AWS Region>>
+    }
 
-        subgraph "Availability Zone B"
-            API_B[API ASG (Zone B)]
-            Block_B[Block ASG (Zone B)]
-            RDS_Standby[(RDS Standby)]
-        end
-        
-        subgraph "Global Services"
-            S3_Bucket[S3 Bucket (Standard)]
-            S3_Glacier[S3 Glacier]
-            KMS_Service[AWS KMS]
-        end
-    end
+    class AvailabilityZone_A {
+        <<Availability Zone>>
+    }
 
-    LB --> API_A
-    LB --> API_B
-    LB --> Block_A
-    LB --> Block_B
+    class AvailabilityZone_B {
+        <<Availability Zone>>
+    }
+
+    class ApplicationLoadBalancer {
+        <<Infrastructure>>
+    }
+
+    class API_ASG {
+        <<EC2 AutoScalingGroup>>
+    }
+
+    class Block_ASG {
+        <<EC2 AutoScalingGroup>>
+    }
+
+    class RDS_Cluster {
+        <<Database Service>>
+    }
     
-    API_A --> RDS_Primary
-    API_B --> RDS_Primary
-    RDS_Primary -. "Sync Replication" .-> RDS_Standby
-    
-    Block_A --> S3_Bucket
-    Block_B --> S3_Bucket
-    S3_Bucket -. "Lifecycle" .-> S3_Glacier
+    class S3_Storage {
+        <<Object Storage>>
+    }
+
+    class APIService {
+        <<Software Artifact>>
+    }
+
+    class BlockService {
+        <<Software Artifact>>
+    }
+
+    class MetadataSchema {
+        <<Data Schema>>
+    }
+
+    ProductionEnvironment *-- AvailabilityZone_A
+    ProductionEnvironment *-- AvailabilityZone_B
+    ProductionEnvironment *-- ApplicationLoadBalancer
+    ProductionEnvironment *-- S3_Storage
+
+    AvailabilityZone_A *-- API_ASG
+    AvailabilityZone_A *-- Block_ASG
+    AvailabilityZone_A *-- RDS_Cluster : Primary Node
+
+    AvailabilityZone_B *-- API_ASG : Multi-AZ
+    AvailabilityZone_B *-- Block_ASG : Multi-AZ
+    AvailabilityZone_B *-- RDS_Cluster : Standby Node
+
+    API_ASG .. APIService : <<hosts>>
+    Block_ASG .. BlockService : <<hosts>>
+    RDS_Cluster .. MetadataSchema : <<hosts>>
+    ApplicationLoadBalancer ..> API_ASG : Routes Traffic
+    ApplicationLoadBalancer ..> Block_ASG : Routes Traffic
 ```
 
 #### Deployment Responsibilities
