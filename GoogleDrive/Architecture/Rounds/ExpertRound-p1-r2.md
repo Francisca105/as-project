@@ -8,24 +8,24 @@ The purpose of this round is to design the detailed mechanisms for efficient fil
 
 **Primary Functional Requirements (User Stories)**
 
-* **US-2.1: Cross-Device Synchronization (P1)**: Changes on one device must propagate automatically to others using delta sync.
-* **US-2.2: Conflict Resolution (P1)**: Users are informed of concurrent modifications and can resolve conflicts.
-* **US-1.1: Upload Files (P1)**: Refinement for Resumable Uploads (supporting C-1).
+* **US-2.1: Cross-Device Synchronization (P1)** - Changes on one device must propagate automatically to others using delta sync.
+* **US-2.2: Conflict Resolution (P1)** - Users are informed of concurrent modifications and can resolve conflicts.
+* **US-1.1: Upload Files (P1)** - Refinement for Resumable Uploads (supporting C-1).
 
 **Primary Quality Attribute Scenarios**
 
-* **PF-001: Delta Sync Efficiency (P1)**: Only modified blocks are transferred to save bandwidth.
-* **PF-003: Real-Time Synchronization (P2)**: Users are notified of changes in "near real-time" (via Notification Service) within seconds.
-* **AV-004: Network Connection Drops (P2)**: Support for resumable uploads prevents data loss and frustration on poor networks.
+* **PF-001: Delta Sync Efficiency (P1)** - Only modified blocks are transferred to save bandwidth.
+* **PF-003: Real-Time Synchronization (P2)** - Users are notified of changes in "near real-time" (via Notification Service) within seconds.
+* **AV-004: Network Connection Drops (P2)** - Support for resumable uploads prevents data loss and frustration on poor networks.
 
 **Constraints**
 
 * **C-1: File Size Limit (10GB)**.
-* **C-5: Consistency Model**: Strong consistency is required.
-* **C-10: Synchronization and Conflict Management**: Must support delta sync and conflict detection.
-* **C-11: Notification and Offline Support**: Requires a mechanism for pushing updates (Long Polling recommended by case study).
+* **C-5: Consistency Model** - Strong consistency is required.
+* **C-10: Synchronization and Conflict Management** - Must support delta sync and conflict detection.
+* **C-11: Notification and Offline Support** - Requires a mechanism for pushing updates (Long Polling recommended by case study).
 
-## Step 2: Establish Iteration Goal by Selecting Drivers
+## Step 2: Establish Goal for the Iteration by Selecting Drivers
 
 ### Iteration Goal
 
@@ -170,7 +170,7 @@ sequenceDiagram
 2. **Separate Block/Metadata Flow**: Decoupling the data upload (heavy) from the metadata commit (light, transactional) allows the system to handle messy network failures gracefully (resume just the data part) without locking database transactions for long periods.
 3. **Long Polling for Notifications**: Chosen over WebSockets to reduce load balancer complexity (sticky sessions not strictly required if state is simple) and because file system events are "bursty" but infrequent compared to chat applications.
 
-## Step 7: Perform Analysis of Current Design and Review Iteration Goal
+## Step 7: Perform Analysis of Current Design and Review Iteration Goal and Achievement of Design Purpose
 
 ### Analysis of the Design against Drivers
 

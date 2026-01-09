@@ -1,15 +1,15 @@
-# Round 1 Design Execution
+# Round 1: Reference Architecture and Core Structural Decisions
 
 ## Step 1: Review Inputs
 
 **Purpose of the design round**: Establish the overall system structure, select the reference architecture, and instantiate core components to support basic file operations (Upload/Download) for web and mobile clients.
 
-**The primary functional requirements**:
+**Primary Functional Requirements (User Stories)**
 
 - US-1.1: Upload Files - Registered User want to upload files to the system so that they can safely store and access them in the cloud.
 - US-1.2: Download Files - Users want to download their stored files to their local device.
 
-**The primary quality attribute (QA) scenarios**:
+**Primary Quality Attribute Scenarios**
 
 - SC-001: User Base Growth (Horizontal Scaling capability)
 - PF-002: Peak Traffic Handling (Preliminary structural support)
@@ -37,7 +37,7 @@
 
 ## Step 3: Choose One or More Elements of the System to Refine
 
-For this step, the software elements to refine will be:
+For this step the software elements to refine will be:
 
 **Modules**:
 
@@ -96,19 +96,15 @@ For this step, we will consider the following design concepts to apply to the so
 
 ## Step 6: Sketch Views and Record Design Decisions
 
-**(See updated LLMArchitecture-p1-r0.md for the diagrams)**
-
 **Decisions Recorded**:
 
 - Selected Microservices style for scalability.
 - Separated Block Service from Metadata Service.
 - Adopted S3 for storage and RDBMS for metadata.
 
-## Step 7: Perform Analysis of Current Design and Review Iteration Goal
+## Step 7: Perform Analysis of Current Design and Review Iteration Goal and Achievement of Design Purpose
 
 - **US-1.1/1.2**: Addressed by Block Service + Metadata Service APIs.
 - **C-3**: Addressed by Block Service using S3 library.
 - **C-8**: Addressed by Metadata Service using RDBMS.
 - **SC-001**: Addressed by allowing Metadata and Block services to scale independently behind the Load Balancer/Gateway.
-
-The goal for Round 1 is achieved. The skeleton is ready for the synchronization logic in Round 2.
