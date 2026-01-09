@@ -240,10 +240,14 @@ graph LR
 | Component | Responsibilities |
 | :--- | :--- |
 | **Global Load Balancer** | Distributes traffic across healthy instances in multiple Availability Zones. Handles health checks and automatically routes away from failed zones. |
-| **API Server Cluster (ASG)** | Auto-scaled group of stateless API servers deployed across multiple AZs. |
-| **Block Server Cluster (ASG)** | Auto-scaled group of stateless Block servers deployed across multiple AZs. |
-| **Metadata DB Cluster** | **Primary Node**: Handles all Write traffic and replicates to Standby. **Standby Node**: Passive replica in a different AZ for automatic failover in case of Primary failure. |
+| **API Server Cluster (ASG)** | Auto-scaled group of stateless API servers deployed across multiple AZs. Handles all metadata operations, Authentication and Authorization. |
+| **Block Server Cluster (ASG)** | Auto-scaled group of stateless Block servers deployed across multiple AZs. Receives file blocks, encrypts/decrypts data using KMS, and interacts with S3. |
+| **Metadata DB Cluster** | **Primary Node**: Handles all Write traffic and replicates to Standby. **Standby Node**: Passive replica in a different AZ for automatic failover. Stores file hierarchy, user data, and ACLs. |
+| **Notification Service** | Maintains long-lived HTTP connections (Long Polling) to notify clients of changes. |
+| **Message Queue Cluster** | Decouples the API Server (Publisher) from the Notification Service (Consumer). |
 | **Cloud Storage (S3)** | Stores encrypted file blocks. Configured with **Cross-Region Replication (CRR)** to ensure data availability even if an entire cloud region fails. |
+| **Cold Storage (Glacier)** | Low-cost storage for inactive data blocks. Data is moved here automatically by S3 based on age/access policies. |
+| **KMS** | Manages encryption master keys. Generates and decrypts Data Keys for the Block Servers. |
 
 ## 6. Views of the allocation viewtype
 
