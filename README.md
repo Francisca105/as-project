@@ -9,12 +9,12 @@
 
 | Field                      | Details                                                                                |
 |:---------------------------|:---------------------------------------------------------------------------------------|
-| **Student 1 Name**         | `[REPLACE WITH NAME]`                                                                  |
-| **Student 1 Number**       | `[REPLACE WITH NUMBER]`                                                                |
-| **Student 2 Name**         | `[REPLACE WITH NAME]`                                                                  |
-| **Student 2 Number**       | `[REPLACE WITH NUMBER]`                                                                |
+| **Student 1 Name**         | Francisca Almeida                                                                      |
+| **Student 1 Number**       | ist1105901                                                                             |
+| **Student 2 Name**         | Catarina Ferreira                                                                      |
+| **Student 2 Number**       | ist1116658                                                                             |
 | **LLM**                    | Gemini 3.0                                                                             |
-| **Consent for Data Usage** | `[YES / NO]`                                                                           |
+| **Consent for Data Usage** | YES                                                                                    |
 
 -----
 
