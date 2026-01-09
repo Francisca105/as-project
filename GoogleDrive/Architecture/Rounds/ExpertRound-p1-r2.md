@@ -72,7 +72,7 @@ For this step, we will consider the following design concepts to apply to the so
 **Reference architectures**
 -----------------------
 
-* **Cloud-Native Storage Architecture**: Leveraging managed Object Storage (S3) for blobs and Relational DB (RDS) for metadata.
+* **Cloud-Native Storage Architecture**: Leveraging managed Object Storage (S3) for blobs, Relational DB (RDS) for metadata, and Amazon ElastiCache (Redis) for decoupled messaging between services.
 
 Given the selection between the following alternatives:
 
@@ -119,6 +119,11 @@ Given the selection between the following alternatives:
 * **Metadata Manager**:
   * `initiateUpload(fileName, list_of_block_hashes)` -> returns `uploadID` and `missing_blocks`.
   * `completeUpload(uploadID)` -> verifies all blocks exist, increments file version, updates metadata.
+
+**4. Notification Service & Message Queue Refinement:**
+
+* **Message Queue (ElastiCache/Redis)**: Acts as the Pub/Sub bus. API services publish "FileUpdated" events here.
+* **Notification Queue Worker**: Consumes events from Redis and routes them to the specific long-polling connection for the user.
 
 ## Step 6: Sketch Views and Record Design Decisions
 
